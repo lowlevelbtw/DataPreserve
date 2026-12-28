@@ -12,7 +12,7 @@ This checkout is a public source development candidate, not a registry release.
   deterministic outputs and coverage gates are specified in docs/05-verification.md.
 - Coverage gate uses independent line and branch thresholds (90%/85%). CI
   actions are pinned to commit SHAs resolved for checkout v7.0.1 (SHA-256 repository support) and setup-python
-  v5.6.0; CI tooling wheels for Linux x86_64 Python 3.12 are hash-pinned in requirements/ci-*.txt. Lint/type checks are now defined in CI; hosted execution remains pending.
+  v5.6.0; CI tooling wheels for Linux x86_64 Python 3.12 are hash-pinned in requirements/ci-*.txt. Dev9's hosted coverage, package and static jobs passed; see the exact [dev9 CI run](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52248446228). The macOS job was queued for retry at the time of this update.
 - Package inspection and isolated offline install must precede any release.
 - The usage walkthrough is synthetic, not captured Excel behavior. At least
   3 of 5 relevant volunteers must complete it without intervention; not yet done.

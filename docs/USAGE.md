@@ -5,9 +5,21 @@ preservation risks and compare two separately exported CSV files under an
 explicit contract. DataPreserve does not repair data, run spreadsheets, infer
 provenance, or guarantee semantic correctness.
 
-## Install
+## Run from source
 
-Python 3.11+ is required. The dev8 public preview passed Linux hosted tests on Python 3.11–3.14. Dev9 addresses a Windows stat API timestamp discrepancy; the fresh Linux 3.12 suite passed 65 tests. Full dev9 hosted verification is pending.
+Python 3.11+ is required. Dev9's [dev9 CI run](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52248446228) passed Linux Python 3.11–3.14, Windows Python 3.12, coverage, package and static checks. The macOS job was queued for retry at the time of this update.
+
+For a source checkout, open a terminal in the repository root (the folder
+containing `src` and `fixtures`). Configure the current terminal session:
+
+- Linux/macOS shell: `export PYTHONPATH=src`
+- Windows PowerShell: `$env:PYTHONPATH="src"`
+
+Then run `python -m datapreserve --help`. No installation is needed.
+For all commands below, replace `datapreserve` with `python -m datapreserve`
+when running from source. The following wheel-install instructions are optional.
+
+## Optional wheel installation
 
 Install the local wheel into a fresh virtual environment. Installing a wheel
 needs only Python and pip, not a compiler, build backend, or network. On Linux
@@ -24,7 +36,6 @@ A source build is different: a fresh Python environment may lack the build
 backend. Use a local wheelhouse with verified compatible setuptools >=68 and
 wheel. Install those build tools with pip's --no-index --find-links option
 before offline source builds. If unavailable, use the already-built wheel.
-From a source checkout, set PYTHONPATH=src and use python -m datapreserve.
 The example fixture files are in the source distribution, not the runtime
 wheel.
 

@@ -5,25 +5,38 @@ the original and exported CSV to see exactly which cell strings, rows, columns,
 or order changed. No network integration, conversion, or automatic repair.
 
 **Public source development preview, 0.1.0.dev9.** Licensed under MIT. This
-is the CSV-only prototype; package release, hosted OS matrix and usability study
-remain pending.
+is the CSV-only prototype. The [dev9 CI run](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52248446228) passed Linux (Python 3.11–3.14), Windows (Python 3.12),
+coverage, static and package jobs; macOS was queued for retry at the time
+of this update. Registry release and a volunteer usability study remain pending.
 The original README.md is retained byte-for-byte as historical Phase 0 material.
 
 ## Try it
 
-With Python 3.11+ and a local source checkout, from this directory:
+Download the source checkout (GitHub **Code → Download ZIP**, or clone it).
+Extract the ZIP if needed, and open a terminal in the repository root
+(the folder containing `src` and `fixtures`). Python 3.11+ is required; no
+package installation is needed for this source-only quickstart.
 
-- Linux/macOS shell: `PYTHONPATH=src python -m datapreserve --help`
-- Windows PowerShell: `$env:PYTHONPATH="src"; python -m datapreserve --help`
+First configure your shell for this session:
 
-A wheel is an alternative for an offline installation. See [usage](docs/USAGE.md)
-for installation, walkthrough, flags, output/privacy, exit codes, and limits.
+- Linux/macOS shell: `export PYTHONPATH=src`
+- Windows PowerShell: `$env:PYTHONPATH="src"`
+
+Then try these commands with the bundled synthetic CSV examples:
 
 ```text
-datapreserve scan original.csv
-datapreserve compare original.csv exported.csv --key record_id
-datapreserve compare original.csv exported.csv --match position --format json
+python -m datapreserve --help
+python -m datapreserve scan fixtures/S02_zero.csv
+python -m datapreserve compare fixtures/C01_zero.csv fixtures/C01_zero.after.csv --key id
+python -m datapreserve compare fixtures/C01_zero.csv fixtures/C01_zero.csv --key id --format json
 ```
+
+The scan reports a leading-zero risk (exit 1). The first comparison identifies
+a changed cell (exit 1); the second confirms an unchanged file (exit 0). These
+examples are synthetic and do not reproduce actual spreadsheet behavior.
+
+For a complete walkthrough, optional wheel installation, report controls,
+privacy, exit codes and limits, see [usage](docs/USAGE.md).
 
 Comparison uses explicitly declared keys or positions, never guessed row
 identities. Exit 0 means the selected contract was satisfied (or no scan risks
