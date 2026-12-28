@@ -7,7 +7,7 @@ provenance, or guarantee semantic correctness.
 
 ## Install
 
-Python 3.11+ is required. Development version 0.1.0.dev8 passed the native suite locally on Linux Python 3.11.18, 3.12.16, and 3.13.5. Windows, macOS, and Python 3.14 verification are pending.
+Python 3.11+ is required. The dev8 public preview passed Linux hosted tests on Python 3.11–3.14. Dev9 addresses a Windows stat API timestamp discrepancy; the fresh Linux 3.12 suite passed 65 tests. Full dev9 hosted verification is pending.
 
 Install the local wheel into a fresh virtual environment. Installing a wheel
 needs only Python and pip, not a compiler, build backend, or network. On Linux
@@ -16,7 +16,7 @@ needs only Python and pip, not a compiler, build backend, or network. On Linux
 ```sh
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install --no-index --no-deps /path/to/datapreserve-0.1.0.dev8-py3-none-any.whl
+python -m pip install --no-index --no-deps /path/to/datapreserve-0.1.0.dev9-py3-none-any.whl
 datapreserve --help
 ```
 

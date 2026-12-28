@@ -13,6 +13,7 @@ from .limits import DEFAULT_LIMITS, Limits
 from .model import FileStatSignature, LimitExceededError, SourceError, SourceSnapshot
 
 _CHUNK_SIZE = 65_536
+_WINDOWS_STAT_CTIME_INCOMPATIBLE = os.name == "nt"
 _URL_PREFIXES = ("http://", "https://", "ftp://", "file://", "s3://", "gs://")
 
 
@@ -24,6 +25,22 @@ def _sig_from_stat(st: os.stat_result) -> FileStatSignature:
         ino=st.st_ino,
         dev=st.st_dev,
     )
+
+
+def _path_matches_opened(
+    path_before: FileStatSignature,
+    path_after: FileStatSignature,
+    opened: FileStatSignature,
+) -> bool:
+    if not _WINDOWS_STAT_CTIME_INCOMPATIBLE:
+        return path_after == opened
+    # Windows path and descriptor stat APIs can report different ctime
+    # semantics (CPython issue #157671). Compare ctime using each API's
+    # own before/after observations, never across the two APIs.
+    # The descriptor's entire signature is independently compared above.
+    return path_before == path_after and (
+        path_after.size, path_after.mtime_ns, path_after.ino, path_after.dev
+    ) == (opened.size, opened.mtime_ns, opened.ino, opened.dev)
 
 
 def _validate_local_path(path: str | os.PathLike[str]) -> Path:
@@ -139,7 +156,9 @@ def read_source_snapshot(
             "Source path could not be re-verified after read.",
         ) from exc
 
-    if not stat.S_ISREG(lstat_after.st_mode) or _sig_from_stat(lstat_after) != sig_before:
+    if not stat.S_ISREG(lstat_after.st_mode) or not _path_matches_opened(
+        _sig_from_stat(lstat_before), _sig_from_stat(lstat_after), sig_before
+    ):
         raise SourceError(
             "source_modified_during_read",
             "Source path metadata or identity changed during read.",

@@ -4,7 +4,7 @@ Find possible CSV conversion risks before editing a spreadsheet. Then compare
 the original and exported CSV to see exactly which cell strings, rows, columns,
 or order changed. No network integration, conversion, or automatic repair.
 
-**Public source development preview, 0.1.0.dev8.** Licensed under MIT. This
+**Public source development preview, 0.1.0.dev9.** Licensed under MIT. This
 is the CSV-only prototype; package release, hosted OS matrix and usability study
 remain pending.
 The [original Phase 0 README](../README.md) is retained byte-for-byte as historical material.

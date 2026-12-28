@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0.dev9 (source development preview)
+
+- Compare Windows path and descriptor ctime within each stat API while maintaining cross-API identity, size and mtime checks. Preserve fail-closed same-API mutation detection and POSIX checks.
+- Add three controlled regression tests. Hosted verification remains required. 
+
 All notable changes to DataPreserve are documented in this file.
 
 ## [0.1.0.dev8] - Development candidate (static gates)
