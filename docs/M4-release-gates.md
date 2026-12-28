@@ -11,7 +11,7 @@ This checkout is a public source development candidate, not a registry release.
 - Parsing, synthetic corpus, exact comparison, redaction, resource limits,
   deterministic outputs and coverage gates are specified in docs/05-verification.md.
 - Coverage gate uses independent line and branch thresholds (90%/85%). CI
-  actions are pinned to commit SHAs resolved for checkout v4.2.2 and setup-python
+  actions are pinned to commit SHAs resolved for checkout v7.0.1 (SHA-256 repository support) and setup-python
   v5.6.0; CI tooling wheels for Linux x86_64 Python 3.12 are hash-pinned in requirements/ci-*.txt. Lint/type checks are now defined in CI; hosted execution remains pending.
 - Package inspection and isolated offline install must precede any release.
 - The usage walkthrough is synthetic, not captured Excel behavior. At least
