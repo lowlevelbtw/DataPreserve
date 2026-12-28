@@ -1,6 +1,8 @@
 name: DataPreserve CI
 on:
   push:
+    branches-ignore:
+      - evidence/original-2vcpu-4gib-perf
   pull_request:
   workflow_dispatch:
 permissions:

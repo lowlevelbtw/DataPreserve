@@ -1,0 +1,56 @@
+name: Original resource-constrained performance gate
+on:
+  push:
+    branches:
+      - evidence/original-2vcpu-4gib-perf
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: 93e55d83a151856b5e8e6ebf87aa0d947eecc1041adfc7dd3d55fb3263cf342e
+      IMAGE: docker.io/library/python@sha256:139b4d7d7a59d354cc889099e972f4b3e1652b71ee03209024e74c76660d8ac7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Run exact-size offline benchmark with enforced resource ceilings
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/datapreserve-original-performance"
+          mkdir -p "$out"
+          git diff --exit-code "$BASE" -- src pyproject.toml
+          git rev-parse HEAD > "$out/workflow-commit.txt"
+          printf '%s\n' "$BASE" > "$out/source-base.txt"
+          uname -a > "$out/host-uname.txt"
+          lscpu > "$out/host-lscpu.txt"
+          grep '^MemTotal:' /proc/meminfo > "$out/host-memory.txt"
+          docker version > "$out/docker-version.txt"
+          docker pull --platform linux/amd64 "$IMAGE"
+          docker image inspect "$IMAGE" --format '{{json .RepoDigests}}' > "$out/image-repodigests.json"
+          grep -F 'sha256:139b4d7d7a59d354cc889099e972f4b3e1652b71ee03209024e74c76660d8ac7' "$out/image-repodigests.json"
+          cpuset="$(python3 -c 'import os; cpus=sorted(os.sched_getaffinity(0)); assert len(cpus)>=2; print(",".join(map(str,cpus[:2])))')"
+          printf 'docker run --cpuset-cpus=%s --cpus=2 --memory=4g --memory-swap=4g --network=none --read-only image=%s\n' "$cpuset" "$IMAGE" > "$out/constraints-command.txt"
+          docker run --rm --platform linux/amd64 \
+            --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+            --cpuset-cpus "$cpuset" --cpus 2 --memory 4g --memory-swap 4g \
+            --user "$(id -u):$(id -g)" \
+            --env PYTHONPATH=/src --env PYTHONDONTWRITEBYTECODE=1 \
+            --env "BENCHMARK_SOURCE_BASE=$BASE" --env "BENCHMARK_COMMIT=$GITHUB_SHA" \
+            --env "BENCHMARK_IMAGE=$IMAGE" \
+            --mount "type=bind,src=$GITHUB_WORKSPACE/src,dst=/src,readonly" \
+            --mount "type=bind,src=$GITHUB_WORKSPACE/scripts/benchmark_container.py,dst=/benchmark.py,readonly" \
+            --mount "type=bind,src=$out,dst=/evidence" \
+            "$IMAGE" python /benchmark.py | tee "$out/container.stdout.jsonl"
+          (cd "$out" && sha256sum ./* > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: datapreserve-original-performance-evidence
+          path: ${{ runner.temp }}/datapreserve-original-performance/
+          if-no-files-found: error
+          retention-days: 30
