@@ -1,0 +1,360 @@
+{
+  "source_commit": "5fa15a6ba38438daaff2f861459d36196d6ef3543d2802648539328f60425867",
+  "workflow_run": 52295764567,
+  "observed": {
+    "scope": "synthetic external Calc diagnostic only; not Excel or human study",
+    "application_version": "LibreOffice 7.3.7.2 30(Build:2)",
+    "outcomes": {
+      "automatic": {
+        "original_sha256": "157e0f2799b1b3c9f292e7d51513f30154986eb3312a268e614dad0412d310c3",
+        "export_sha256": "57614f40a30009be65c3e0a3da2bfc8e82a13ebd556a643e351e712ca2d1f71f",
+        "independent_changed_cells": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "report": {
+          "byte_equal": false,
+          "complete": true,
+          "contract_satisfied": false,
+          "counts": {
+            "added_columns": 0,
+            "added_rows": 0,
+            "allowed_cell_changes": 0,
+            "changed_cells": 10,
+            "column_order_changed": false,
+            "disallowed_cell_changes": 10,
+            "matched_rows": 2,
+            "removed_columns": 0,
+            "removed_rows": 0,
+            "row_order_changed": false,
+            "schema_violations": 0
+          },
+          "emitted_count": 10,
+          "finding_totals": {
+            "CELL_CHANGED": 10
+          },
+          "findings": [
+            {
+              "after_column": 2,
+              "after_physical_end_line": 2,
+              "after_physical_start_line": 2,
+              "after_record": 2,
+              "allowed": false,
+              "cause_tags": [
+                "LEADING_ZERO_LOSS",
+                "DECIMAL_REPRESENTATION"
+              ],
+              "code": "CELL_CHANGED",
+              "column": 2,
+              "evidence_kind": "observed",
+              "physical_end_line": 2,
+              "physical_start_line": 2,
+              "record": 2,
+              "severity": "error",
+              "side": "pair"
+            },
+            {
+              "after_column": 3,
+              "after_physical_end_line": 2,
+              "after_physical_start_line": 2,
+              "after_record": 2,
+              "allowed": false,
+              "cause_tags": [
+                "PRECISION_LOSS_PATTERN"
+              ],
+              "code": "CELL_CHANGED",
+              "column": 3,
+              "evidence_kind": "observed",
+              "physical_end_line": 2,
+              "physical_start_line": 2,
+              "record": 2,
+              "severity": "error",
+              "side": "pair"
+            },
+            {
+              "after_column": 4,
+              "after_physical_end_line": 2,
+              "after_physical_start_line": 2,
+              "after_record": 2,
+              "allowed": false,
+              "cause_tags": [
+                "DATE_LIKE_CHANGE"
+              ],
+              "code": "CELL_CHANGED",
+              "column": 4,
+              "evidence_kind": "observed",
+              "physical_end_line": 2,
+              "physical_start_line": 2,
+              "record": 2,
+              "severity": "error",
+              "side": "pair"
+            },
+            {
+              "after_column": 5,
+              "after_physical_end_line": 2,
+              "after_physical_start_line": 2,
+              "after_record": 2,
+              "allowed": false,
+              "cause_tags": [
+                "SCI_NOTATION_TEXT_CHANGED"
+              ],
+              "code": "CELL_CHANGED",
+              "column": 5,
+              "evidence_kind": "observed",
+              "physical_end_line": 2,
+              "physical_start_line": 2,
+              "record": 2,
+              "severity": "error",
+              "side": "pair"
+            },
+            {
+              "after_column": 6,
+              "after_physical_end_line": 2,
+              "after_physical_start_line": 2,
+              "after_record": 2,
+              "allowed": false,
+              "cause_tags": [
+                "DECIMAL_REPRESENTATION"
+              ],
+              "code": "CELL_CHANGED",
+              "column": 6,
+              "evidence_kind": "observed",
+              "physical_end_line": 2,
+              "physical_start_line": 2,
+              "record": 2,
+              "severity": "error",
+              "side": "pair"
+            },
+            {
+              "after_column": 2,
+              "after_physical_end_line": 3,
+              "after_physical_start_line": 3,
+              "after_record": 3,
+              "allowed": false,
+              "cause_tags": [
+                "LEADING_ZERO_LOSS",
+                "DECIMAL_REPRESENTATION"
+              ],
+              "code": "CELL_CHANGED",
+              "column": 2,
+              "evidence_kind": "observed",
+              "physical_end_line": 3,
+              "physical_start_line": 3,
+              "record": 3,
+              "severity": "error",
+              "side": "pair"
+            },
+            {
+              "after_column": 3,
+              "after_physical_end_line": 3,
+              "after_physical_start_line": 3,
+              "after_record": 3,
+              "allowed": false,
+              "cause_tags": [
+                "SCI_NOTATION_SHAPE_CHANGED"
+              ],
+              "code": "CELL_CHANGED",
+              "column": 3,
+              "evidence_kind": "observed",
+              "physical_end_line": 3,
+              "physical_start_line": 3,
+              "record": 3,
+              "severity": "error",
+              "side": "pair"
+            },
+            {
+              "after_column": 4,
+              "after_physical_end_line": 3,
+              "after_physical_start_line": 3,
+              "after_record": 3,
+              "allowed": false,
+              "cause_tags": [
+                "DATE_LIKE_CHANGE"
+              ],
+              "code": "CELL_CHANGED",
+              "column": 4,
+              "evidence_kind": "observed",
+              "physical_end_line": 3,
+              "physical_start_line": 3,
+              "record": 3,
+              "severity": "error",
+              "side": "pair"
+            },
+            {
+              "after_column": 5,
+              "after_physical_end_line": 3,
+              "after_physical_start_line": 3,
+              "after_record": 3,
+              "allowed": false,
+              "cause_tags": [
+                "SCI_NOTATION_TEXT_CHANGED"
+              ],
+              "code": "CELL_CHANGED",
+              "column": 5,
+              "evidence_kind": "observed",
+              "physical_end_line": 3,
+              "physical_start_line": 3,
+              "record": 3,
+              "severity": "error",
+              "side": "pair"
+            },
+            {
+              "after_column": 6,
+              "after_physical_end_line": 3,
+              "after_physical_start_line": 3,
+              "after_record": 3,
+              "allowed": false,
+              "cause_tags": [
+                "DECIMAL_REPRESENTATION"
+              ],
+              "code": "CELL_CHANGED",
+              "column": 6,
+              "evidence_kind": "observed",
+              "physical_end_line": 3,
+              "physical_start_line": 3,
+              "record": 3,
+              "severity": "error",
+              "side": "pair"
+            }
+          ],
+          "interpretation": {
+            "after": {
+              "bom": null,
+              "byte_count": 213,
+              "columns": 7,
+              "data_records": 2,
+              "delimiter": "comma",
+              "delimiter_explicit": false,
+              "encoding": "utf-8",
+              "line_terminators": [
+                "LF"
+              ],
+              "sha256": "57614f40a30009be65c3e0a3da2bfc8e82a13ebd556a643e351e712ca2d1f71f"
+            },
+            "before": {
+              "bom": null,
+              "byte_count": 220,
+              "columns": 7,
+              "data_records": 2,
+              "delimiter": "comma",
+              "delimiter_explicit": false,
+              "encoding": "utf-8",
+              "line_terminators": [
+                "LF"
+              ],
+              "sha256": "157e0f2799b1b3c9f292e7d51513f30154986eb3312a268e614dad0412d310c3"
+            }
+          },
+          "match_mode": "key",
+          "omitted_count": 0,
+          "operation": "compare",
+          "policy_fingerprint": "2430f1a2ad2982d0067885488a4c89e21ad1d7c83b115ba8f1b20acc88dfaea8",
+          "report_version": 1,
+          "status": "contract_violated",
+          "table_equal": false,
+          "tool_version": "0.1.0.dev10"
+        }
+      },
+      "all_text": {
+        "original_sha256": "157e0f2799b1b3c9f292e7d51513f30154986eb3312a268e614dad0412d310c3",
+        "export_sha256": "157e0f2799b1b3c9f292e7d51513f30154986eb3312a268e614dad0412d310c3",
+        "independent_changed_cells": [],
+        "report": {
+          "byte_equal": true,
+          "complete": true,
+          "contract_satisfied": true,
+          "counts": {
+            "added_columns": 0,
+            "added_rows": 0,
+            "allowed_cell_changes": 0,
+            "changed_cells": 0,
+            "column_order_changed": false,
+            "disallowed_cell_changes": 0,
+            "matched_rows": 2,
+            "removed_columns": 0,
+            "removed_rows": 0,
+            "row_order_changed": false,
+            "schema_violations": 0
+          },
+          "emitted_count": 0,
+          "finding_totals": {},
+          "findings": [],
+          "interpretation": {
+            "after": {
+              "bom": null,
+              "byte_count": 220,
+              "columns": 7,
+              "data_records": 2,
+              "delimiter": "comma",
+              "delimiter_explicit": false,
+              "encoding": "utf-8",
+              "line_terminators": [
+                "LF"
+              ],
+              "sha256": "157e0f2799b1b3c9f292e7d51513f30154986eb3312a268e614dad0412d310c3"
+            },
+            "before": {
+              "bom": null,
+              "byte_count": 220,
+              "columns": 7,
+              "data_records": 2,
+              "delimiter": "comma",
+              "delimiter_explicit": false,
+              "encoding": "utf-8",
+              "line_terminators": [
+                "LF"
+              ],
+              "sha256": "157e0f2799b1b3c9f292e7d51513f30154986eb3312a268e614dad0412d310c3"
+            }
+          },
+          "match_mode": "key",
+          "omitted_count": 0,
+          "operation": "compare",
+          "policy_fingerprint": "2430f1a2ad2982d0067885488a4c89e21ad1d7c83b115ba8f1b20acc88dfaea8",
+          "report_version": 1,
+          "status": "contract_satisfied",
+          "table_equal": true,
+          "tool_version": "0.1.0.dev10"
+        }
+      }
+    }
+  }
+}
