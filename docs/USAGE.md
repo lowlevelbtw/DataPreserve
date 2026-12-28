@@ -1,0 +1,125 @@
+# DataPreserve
+
+Local, standard-library-only CSV integrity verifier. Scan one CSV for common
+preservation risks and compare two separately exported CSV files under an
+explicit contract. DataPreserve does not repair data, run spreadsheets, infer
+provenance, or guarantee semantic correctness.
+
+## Install
+
+Python 3.11+ is required. Development version 0.1.0.dev8 passed the native suite locally on Linux Python 3.11.18, 3.12.16, and 3.13.5. Windows, macOS, and Python 3.14 verification are pending.
+
+Install the local wheel into a fresh virtual environment. Installing a wheel
+needs only Python and pip, not a compiler, build backend, or network. On Linux
+(Linux tested for this workflow):
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install --no-index --no-deps /path/to/datapreserve-0.1.0.dev8-py3-none-any.whl
+datapreserve --help
+```
+
+A source build is different: a fresh Python environment may lack the build
+backend. Use a local wheelhouse with verified compatible setuptools >=68 and
+wheel. Install those build tools with pip's --no-index --find-links option
+before offline source builds. If unavailable, use the already-built wheel.
+From a source checkout, set PYTHONPATH=src and use python -m datapreserve.
+The example fixture files are in the source distribution, not the runtime
+wheel.
+
+## Practice: before → export → compare
+
+Create a local original.csv (synthetic data only):
+
+```csv
+record_id,postal_code,amount
+a1,001234,1.2300
+```
+
+Run `datapreserve scan original.csv`. Expected exit 1 with SCAN_LEADING_ZERO;
+a risk pattern is not proof of damage. Preserve the original before working
+in any spreadsheet. Import identifiers as text if they must retain zeros.
+
+To simulate an export without assuming any specific spreadsheet behavior,
+create a separate exported.csv:
+
+```csv
+record_id,postal_code,amount
+a1,1234,1.23
+```
+
+Run `datapreserve compare original.csv exported.csv --key record_id`.
+Expected exit 1: both matched cell strings changed. The report's
+analysis-complete flag is yes, but contract satisfaction is no. If the
+key does not exist or CSV is invalid, analysis is incomplete, the comparison
+is not assessed, and exit 2 means no conclusion was reached.
+
+Save this local contract as contract.json:
+
+```json
+{
+  "version": 1,
+  "columns": {
+    "postal_code": {"type": "text", "required": true, "length": 6},
+    "amount": {"type": "decimal", "comparison": "decimal-equivalent"}
+  }
+}
+```
+
+Run `datapreserve compare original.csv exported.csv --key record_id --contract contract.json`.
+The decimal representation change is allowed but the postal-code
+difference and length violation are not: expected exit 1.
+Now restore only the exported postal-code string to 001234 and repeat the
+comparison, leaving exported amount at 1.23. Expected exit 0: contract
+satisfied, but byte and ordered table equality are both no. This demonstrates
+hand-authored synthetic CSV, not verified spreadsheet behavior or a volunteer
+usability study.
+
+## Inputs and reports
+
+Repeat --key for exact composite keys, or explicitly use --match position
+instead. Positional matching pairs row numbers, not identities across insertion
+or reordering. Default delimiter is comma; supported names comma, semicolon,
+tab, pipe. UTF-8 with recognized BOM detection; explicit Windows-1252 and
+UTF-16 LE/BE. Scan uses --encoding and --delimiter; compare has
+--before-encoding, --after-encoding, --before-delimiter, --after-delimiter.
+If a single-column header looks like another delimiter, analysis is incomplete:
+retry e.g. `datapreserve scan exported.csv --delimiter semicolon` for a known
+semicolon export or explicitly confirm --delimiter comma. Check the report's
+actual interpretation; the tool does not infer a universal correct choice.
+
+Use --format json for deterministic machine processing. --output report.json
+exclusively creates a new local destination; existing files are refused.
+Never redirect a shell output to a source path because the shell can truncate
+it before execution. Do not use partial reports after failed writes.
+
+Reports omit raw paths, headers, keys and values by default. --show-values
+includes escaped and truncated diagnostic displays; content may still be
+sensitive. Fingerprints are not anonymous or authenticating. Keep reports local
+until reviewed. Compare does not include all scan risk patterns; scan separately.
+
+Exit codes: 0 no risk/schema findings or contract satisfied; 1 findings or
+contract violated; 2 incomplete input/configuration/usage; 3 operational
+failure; 130 cancellation. A complete analysis can still report violations.
+Informational observations may coexist with exit 0.
+
+Contract comparison uses exact strings and row/column order unless explicitly
+allowed. Numeric schemas use bounded ASCII grammar, no locale/date inference
+or coercion; decimal-equivalent policy cannot target a key. Missing declared
+columns and length/type/required violations are checked independently on both
+inputs. See preserved specification and M2 usage notes for exact details.
+
+## Boundaries
+
+CSV only, local files only, no URL integrations, XLSX, stdin, repair,
+spreadsheet formula evaluation or provenance guarantee. Default limits:
+16 MiB per file, 100,000 data rows, 256 columns, 1 million cells including
+header, 65,536 code points per field, 1,048,576 per record, 64 KiB contract,
+1,000 detailed findings with exact aggregate counts. Unsupported shapes/limits
+yield incomplete, never a positive result.
+
+The owner approved MIT licensing for the public development source (see the
+root LICENSE). Package registration and release remain separate decisions. The
+historical Phase 0 README and requirements are preserved unchanged; this guide
+describes the actual executable product.

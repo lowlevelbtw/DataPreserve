@@ -1,0 +1,143 @@
+--- dev7/src/datapreserve/__init__.py
++++ dev8/src/datapreserve/__init__.py
+@@ -37,7 +37,7 @@
+ from .scan import scan_file, scan_table
+ from .compare import compare_files, compare_tables
+ 
+-__version__ = "0.1.0.dev7"
++__version__ = "0.1.0.dev8"
+ 
+ __all__ = [
+     "__version__",
+--- dev7/src/datapreserve/cli.py
++++ dev8/src/datapreserve/cli.py
+@@ -2,6 +2,7 @@
+ from __future__ import annotations
+ import argparse
+ import sys
++from typing import NoReturn
+ from . import __version__
+ from .compare import compare_files
+ from .contract import load_contract_file
+@@ -16,7 +17,7 @@
+     pass
+ 
+ class _Parser(argparse.ArgumentParser):
+-    def error(self,message: str) -> None:
++    def error(self,message: str) -> NoReturn:
+         raise _UsageError(f"Invalid arguments; run {self.prog} --help.")
+ 
+ def _file_flags(parser: argparse.ArgumentParser,prefix: str="") -> None:
+--- dev7/src/datapreserve/compare.py
++++ dev8/src/datapreserve/compare.py
+@@ -1,6 +1,7 @@
+ """Exact key or positional comparison; never guesses record identity."""
+ from __future__ import annotations
+ import os
++from collections.abc import Iterator
+ from .classify import cause_tags
+ from .contract import decimals_equivalent,validate_contract_for_keys
+ from .csv_reader import parse_csv_snapshot
+@@ -43,7 +44,7 @@
+         collector.add(observation("MIXED_LINE_TERMINATORS",side,severity="info"))
+ 
+ def _equal_tables(before: Table,after: Table) -> bool:
+-    return before.headers==after.headers and len(before.rows)==len(after.rows) and all(l.cells==r.cells for l,r in zip(before.rows,after.rows))
++    return before.headers==after.headers and len(before.rows)==len(after.rows) and all(left.cells==right.cells for left,right in zip(before.rows,after.rows))
+ 
+ def compare_tables(before: Table,after: Table,options: CompareOptions,*,byte_equal: bool|None=None) -> CompareResult:
+     """Compare parsed tables; byte equality unknown unless actual comparison supplied."""
+@@ -53,6 +54,9 @@
+         mode=_match_mode(options,policy)
+     except IncompleteError as exc:
+         return incomplete("compare",exc.code,options.limits,files=files,side="pair",policy=policy,location=exc.location)
++    removed: Iterator[Record]
++    added: Iterator[Record]
++    pairs: Iterator[tuple[Record,Record]]
+     if mode=="key":
+         try:
+             left_keys=_index(before,options.keys)
+--- dev7/src/datapreserve/decoding.py
++++ dev8/src/datapreserve/decoding.py
+@@ -61,7 +61,7 @@
+     bom_name, bom_len = _detect_bom(raw_bytes)
+     explicit = encoding is not None
+ 
+-    if explicit:
++    if encoding is not None:
+         canonical = normalize_encoding_name(encoding)
+         if bom_name in ("utf-32-le-bom", "utf-32-be-bom"):
+             raise DecodingError("unsupported_encoding_utf32", "UTF-32 BOM is not supported.")
+--- dev7/tests/unit/test_independent_probes.py
++++ dev8/tests/unit/test_independent_probes.py
+@@ -46,13 +46,15 @@
+                 self.assertEqual([t.headers,*[x.cells for x in t.rows]], [tuple(x) for x in table])
+                 self.assertEqual(list(csv.reader(io.StringIO(text,newline=""),delimiter=d.value,strict=True)),table)
+         for i in range(2000):
+-            d = r.choice(list(Delimiter)); sep = d.value
++            d = r.choice(list(Delimiter))
++            sep = d.value
+             pre = "".join(r.choices("abcdef012345é",k=r.randrange(1,25)))
+             invalid = r.choice([pre+'"x','"'+pre,'"'+pre+'"x',
+                 pre+sep+'x'+sep+'extra',pre+sep+'"unterminated'])
+             text = "id"+sep+"value\n"+(invalid if invalid.count(sep)>=2 else "id"+sep+invalid)
+             with self.subTest(malformed=i):
+-                with self.assertRaises(IncompleteError): parse(text,d)
++                with self.assertRaises(IncompleteError):
++                    parse(text,d)
+     def test_prior_regressions(self):
+         for w in ['\n','\r','\r\n','\t','\v','\f','\u00a0','\u2028','\u2029','\x00',' ','\u2003','\u200b']:
+             for v in ('1'+w,w+'1','1'+w+'2'):
+@@ -65,18 +67,22 @@
+             b'{"version":1,"columns":{"a\\u0000b":{"type":"text"}}}',
+             b'{"version":1,"columns":{"a":{"type":"text","length":0,"required":true}}}'
+         ]:
+-            with self.assertRaises(ContractError): parse_contract_bytes(val)
++            with self.assertRaises(ContractError):
++                parse_contract_bytes(val)
+         backing = {}
+         c = Contract(1,MappingProxyType(backing),False,False,'')
+         backing['a'] = ColumnSpec('text')
+         self.assertFalse(c.columns)
+     def test_snapshot_respects_smaller_budget(self):
+         with tempfile.TemporaryDirectory() as d:
+-            p = Path(d)/'input.csv'; p.write_bytes(b'id,value\nabc,hello\n')
++            p = Path(d)/'input.csv'
++            p.write_bytes(b'id,value\nabc,hello\n')
+             snapshot = read_source_snapshot(p)
+             tiny = replace(DEFAULT_LIMITS,max_file_bytes=8)
+-            with self.assertRaises(LimitExceededError): load_csv_file(p,limits=tiny)
+-            with self.assertRaises(LimitExceededError): parse_csv_snapshot(snapshot,limits=tiny)
++            with self.assertRaises(LimitExceededError):
++                load_csv_file(p,limits=tiny)
++            with self.assertRaises(LimitExceededError):
++                parse_csv_snapshot(snapshot,limits=tiny)
+     def test_text_respects_smaller_budget(self):
+         raw = b'id,value\nabc,hello\n'
+         tiny = replace(DEFAULT_LIMITS,max_file_bytes=8)
+@@ -86,6 +92,7 @@
+         for path in ["/\\server/share/x","\\/server/share/x"]:
+             with self.subTest(path=path):
+                 self.assertTrue(PureWindowsPath(path).drive.startswith("\\\\"))
+-                with self.assertRaises(SourceError): _validate_local_path(path)
++                with self.assertRaises(SourceError):
++                    _validate_local_path(path)
+ if __name__ == "__main__":
+     unittest.main(verbosity=2)
+--- dev7/tests/unit/test_m2_workflows.py
++++ dev8/tests/unit/test_m2_workflows.py
+@@ -1,7 +1,13 @@
+ """M2 regression and historical fixture expectations."""
+ from dataclasses import replace
+ from contextlib import redirect_stdout,redirect_stderr
+-import io,json,os,subprocess,sys,tempfile,unittest
++import io
++import json
++import os
++import subprocess
++import sys
++import tempfile
++import unittest
+ from pathlib import Path
+ from datapreserve import CompareOptions,FileOptions,Delimiter,Limits,ScanOptions,compare_files,compare_tables,scan_file,load_csv_file,parse_contract_bytes
+ from datapreserve.cli import main

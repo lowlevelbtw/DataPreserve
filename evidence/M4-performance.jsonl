@@ -1,0 +1,7 @@
+{"python": "3.12.16", "os": "Linux-6.18.64-x86_64-with-glibc2.41", "cpus": [0, 1], "address_space_limit": [-1, -1], "fixtures": [{"name": "before.csv", "bytes": 10600022, "sha256": "c413628efa8a6e6a83bae2ff315ae928f0560d23f84cc1687e8593d2ccf1d8f2"}, {"name": "after.csv", "bytes": 10600022, "sha256": "f7dda230203d158cdb8d9ccf015b24f5d9c5f4e8b8c1b38e9b1b85a678c906ac"}]}
+{"operation": "scan", "seconds": 5.9334296980000545, "peak_rss_kib": 124828, "status": "no_findings", "output_sha256": "b0e9b031055d197293a7a4d444b327266849aebb1578894845b97db92b925c4d"}
+{"operation": "compare", "seconds": 11.564675937999937, "peak_rss_kib": 182380, "status": "contract_violated", "output_sha256": "0d51da965bd8fe622a64eca8c14574e710d695a77acf53268dce4804ecd0ff6d"}
+{"operation": "scan", "seconds": 5.261506300000065, "peak_rss_kib": 124576, "status": "no_findings", "output_sha256": "b0e9b031055d197293a7a4d444b327266849aebb1578894845b97db92b925c4d"}
+{"operation": "compare", "seconds": 9.113572763999969, "peak_rss_kib": 182344, "status": "contract_violated", "output_sha256": "0d51da965bd8fe622a64eca8c14574e710d695a77acf53268dce4804ecd0ff6d"}
+{"operation": "scan", "seconds": 6.080833390000066, "peak_rss_kib": 124760, "status": "no_findings", "output_sha256": "b0e9b031055d197293a7a4d444b327266849aebb1578894845b97db92b925c4d"}
+{"operation": "compare", "seconds": 9.593531287000019, "peak_rss_kib": 182436, "status": "contract_violated", "output_sha256": "0d51da965bd8fe622a64eca8c14574e710d695a77acf53268dce4804ecd0ff6d"}

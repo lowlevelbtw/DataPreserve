@@ -1,0 +1,22 @@
+# Development preview release gate checklist
+
+This checkout is a public source development candidate, not a registry release.
+
+- Native matrix: Linux Python 3.11/3.12/3.13 locally tested for dev6; dev7
+  verification is recorded separately. Hosted Linux Python 3.11–3.14, Windows
+  and macOS verification must run before claiming support. Windows ctime is
+  creation time; POSIX same-size/restored-mtime test is platform-specific.
+  Windows symlink privilege may be unavailable. A skip is not evidence of
+  equivalent security behavior.
+- Parsing, synthetic corpus, exact comparison, redaction, resource limits,
+  deterministic outputs and coverage gates are specified in docs/05-verification.md.
+- Coverage gate uses independent line and branch thresholds (90%/85%). CI
+  actions are pinned to commit SHAs resolved for checkout v4.2.2 and setup-python
+  v5.6.0; CI tooling wheels for Linux x86_64 Python 3.12 are hash-pinned in requirements/ci-*.txt. Lint/type checks are now defined in CI; hosted execution remains pending.
+- Package inspection and isolated offline install must precede any release.
+- The usage walkthrough is synthetic, not captured Excel behavior. At least
+  3 of 5 relevant volunteers must complete it without intervention; not yet done.
+- License: owner approved MIT for original project source, synthetic fixtures
+  and documentation. Earlier Apache-2.0/CC0 proposals remain historical.
+  Verify the package name and release decision before registration.
+- No GUI, XLSX or registry publication in the CSV MVP without the separate gates.

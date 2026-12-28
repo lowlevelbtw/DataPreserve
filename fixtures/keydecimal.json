@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "columns": {
+    "id": {
+      "type": "decimal",
+      "comparison": "decimal-equivalent"
+    }
+  }
+}

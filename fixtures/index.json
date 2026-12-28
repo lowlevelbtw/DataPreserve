@@ -1,0 +1,699 @@
+{
+  "version": 1,
+  "status": "synthetic design expectations, not executed product tests",
+  "cases": [
+    {
+      "id": "S01_text",
+      "operation": "scan",
+      "before": "S01_text.csv",
+      "expected_status": "no_findings",
+      "required_codes": [],
+      "options": {},
+      "note": "ordinary benign strings"
+    },
+    {
+      "id": "S02_zero",
+      "operation": "scan",
+      "before": "S02_zero.csv",
+      "expected_status": "findings",
+      "required_codes": [
+        "SCAN_LEADING_ZERO"
+      ],
+      "options": {},
+      "note": ""
+    },
+    {
+      "id": "S03_allzero",
+      "operation": "scan",
+      "before": "S03_allzero.csv",
+      "expected_status": "findings",
+      "required_codes": [
+        "SCAN_LEADING_ZERO"
+      ],
+      "options": {},
+      "note": ""
+    },
+    {
+      "id": "S04_long",
+      "operation": "scan",
+      "before": "S04_long.csv",
+      "expected_status": "findings",
+      "required_codes": [
+        "SCAN_LONG_NUMBER"
+      ],
+      "options": {},
+      "note": ""
+    },
+    {
+      "id": "S05_exponent",
+      "operation": "scan",
+      "before": "S05_exponent.csv",
+      "expected_status": "findings",
+      "required_codes": [
+        "SCAN_SCI_NOTATION"
+      ],
+      "options": {},
+      "note": ""
+    },
+    {
+      "id": "S06_date",
+      "operation": "scan",
+      "before": "S06_date.csv",
+      "expected_status": "findings",
+      "required_codes": [
+        "SCAN_DATE_LIKE"
+      ],
+      "options": {},
+      "note": ""
+    },
+    {
+      "id": "S07_formula",
+      "operation": "scan",
+      "before": "S07_formula.csv",
+      "expected_status": "findings",
+      "required_codes": [
+        "SCAN_FORMULA"
+      ],
+      "options": {},
+      "note": "inert synthetic test only; do not open in spreadsheets"
+    },
+    {
+      "id": "S08_unicode",
+      "operation": "scan",
+      "before": "S08_unicode.csv",
+      "expected_status": "no_findings",
+      "required_codes": [],
+      "options": {},
+      "note": ""
+    },
+    {
+      "id": "S09_replacement",
+      "operation": "scan",
+      "before": "S09_replacement.csv",
+      "expected_status": "findings",
+      "required_codes": [
+        "SCAN_REPLACEMENT"
+      ],
+      "options": {},
+      "note": ""
+    },
+    {
+      "id": "S10_control",
+      "operation": "scan",
+      "before": "S10_control.csv",
+      "expected_status": "findings",
+      "required_codes": [
+        "SCAN_CONTROL"
+      ],
+      "options": {},
+      "note": ""
+    },
+    {
+      "id": "S11_utf8bom",
+      "operation": "scan",
+      "before": "S11_utf8bom.csv",
+      "expected_status": "no_findings",
+      "required_codes": [],
+      "options": {},
+      "note": ""
+    },
+    {
+      "id": "S12_utf16",
+      "operation": "scan",
+      "before": "S12_utf16.csv",
+      "expected_status": "no_findings",
+      "required_codes": [],
+      "options": {},
+      "note": ""
+    },
+    {
+      "id": "S13_cp1252",
+      "operation": "scan",
+      "before": "S13_cp1252.csv",
+      "expected_status": "no_findings",
+      "required_codes": [],
+      "options": {
+        "encoding": "windows-1252"
+      },
+      "note": ""
+    },
+    {
+      "id": "S14_badutf8",
+      "operation": "scan",
+      "before": "S14_badutf8.csv",
+      "expected_status": "incomplete",
+      "required_codes": [],
+      "options": {},
+      "note": ""
+    },
+    {
+      "id": "S15_badquote",
+      "operation": "scan",
+      "before": "S15_badquote.csv",
+      "expected_status": "incomplete",
+      "required_codes": [],
+      "options": {},
+      "note": ""
+    },
+    {
+      "id": "S16_unclosed",
+      "operation": "scan",
+      "before": "S16_unclosed.csv",
+      "expected_status": "incomplete",
+      "required_codes": [],
+      "options": {},
+      "note": ""
+    },
+    {
+      "id": "S17_postquote",
+      "operation": "scan",
+      "before": "S17_postquote.csv",
+      "expected_status": "incomplete",
+      "required_codes": [],
+      "options": {},
+      "note": ""
+    },
+    {
+      "id": "S18_ragged",
+      "operation": "scan",
+      "before": "S18_ragged.csv",
+      "expected_status": "incomplete",
+      "required_codes": [],
+      "options": {},
+      "note": ""
+    },
+    {
+      "id": "S19_dupeheader",
+      "operation": "scan",
+      "before": "S19_dupeheader.csv",
+      "expected_status": "incomplete",
+      "required_codes": [],
+      "options": {},
+      "note": ""
+    },
+    {
+      "id": "S20_empty",
+      "operation": "scan",
+      "before": "S20_empty.csv",
+      "expected_status": "incomplete",
+      "required_codes": [],
+      "options": {},
+      "note": ""
+    },
+    {
+      "id": "S21_headeronly",
+      "operation": "scan",
+      "before": "S21_headeronly.csv",
+      "expected_status": "no_findings",
+      "required_codes": [],
+      "options": {},
+      "note": ""
+    },
+    {
+      "id": "S22_multiline",
+      "operation": "scan",
+      "before": "S22_multiline.csv",
+      "expected_status": "no_findings",
+      "required_codes": [],
+      "options": {},
+      "note": ""
+    },
+    {
+      "id": "S23_nul",
+      "operation": "scan",
+      "before": "S23_nul.csv",
+      "expected_status": "incomplete",
+      "required_codes": [],
+      "options": {},
+      "note": ""
+    },
+    {
+      "id": "S24_semicolon",
+      "operation": "scan",
+      "before": "S24_semicolon.csv",
+      "expected_status": "no_findings",
+      "required_codes": [],
+      "options": {
+        "delimiter": "semicolon"
+      },
+      "note": ""
+    },
+    {
+      "id": "S25_ambiguous",
+      "operation": "scan",
+      "before": "S25_ambiguous.csv",
+      "expected_status": "incomplete",
+      "required_codes": [],
+      "options": {},
+      "note": ""
+    },
+    {
+      "id": "S26_blankrecord",
+      "operation": "scan",
+      "before": "S26_blankrecord.csv",
+      "expected_status": "incomplete",
+      "required_codes": [],
+      "options": {},
+      "note": ""
+    },
+    {
+      "id": "S27_blankcells",
+      "operation": "scan",
+      "before": "S27_blankcells.csv",
+      "expected_status": "no_findings",
+      "required_codes": [],
+      "options": {},
+      "note": ""
+    },
+    {
+      "id": "S28_nulltokens",
+      "operation": "scan",
+      "before": "S28_nulltokens.csv",
+      "expected_status": "no_findings",
+      "required_codes": [],
+      "options": {},
+      "note": ""
+    },
+    {
+      "id": "C01_zero",
+      "operation": "compare",
+      "before": "C01_zero.csv",
+      "expected_status": "contract_violated",
+      "required_codes": [
+        "CELL_CHANGED"
+      ],
+      "options": {
+        "key": [
+          "id"
+        ]
+      },
+      "note": "cause LEADING_ZERO_LOSS",
+      "after": "C01_zero.after.csv"
+    },
+    {
+      "id": "C02_precision",
+      "operation": "compare",
+      "before": "C02_precision.csv",
+      "expected_status": "contract_violated",
+      "required_codes": [
+        "CELL_CHANGED"
+      ],
+      "options": {
+        "key": [
+          "id"
+        ]
+      },
+      "note": "cause PRECISION_LOSS_PATTERN",
+      "after": "C02_precision.after.csv"
+    },
+    {
+      "id": "C03_quote",
+      "operation": "compare",
+      "before": "C03_quote.csv",
+      "expected_status": "contract_satisfied",
+      "required_codes": [],
+      "options": {
+        "key": [
+          "id"
+        ]
+      },
+      "note": "",
+      "after": "C03_quote.after.csv"
+    },
+    {
+      "id": "C04_delete",
+      "operation": "compare",
+      "before": "C04_delete.csv",
+      "expected_status": "contract_violated",
+      "required_codes": [],
+      "options": {
+        "key": [
+          "id"
+        ]
+      },
+      "note": "one removed row; no changed matched cell",
+      "after": "C04_delete.after.csv"
+    },
+    {
+      "id": "C05_dupe",
+      "operation": "compare",
+      "before": "C05_dupe.csv",
+      "expected_status": "incomplete",
+      "required_codes": [],
+      "options": {
+        "key": [
+          "id"
+        ]
+      },
+      "note": "",
+      "after": "C05_dupe.after.csv"
+    },
+    {
+      "id": "C06_keychange",
+      "operation": "compare",
+      "before": "C06_keychange.csv",
+      "expected_status": "contract_violated",
+      "required_codes": [],
+      "options": {
+        "key": [
+          "id"
+        ]
+      },
+      "note": "one added, one removed, no invented pairing",
+      "after": "C06_keychange.after.csv"
+    },
+    {
+      "id": "C07_headeronly",
+      "operation": "compare",
+      "before": "C07_headeronly.csv",
+      "expected_status": "contract_satisfied",
+      "required_codes": [],
+      "options": {
+        "key": [
+          "id"
+        ]
+      },
+      "note": "",
+      "after": "C07_headeronly.after.csv"
+    },
+    {
+      "id": "C08_reorder",
+      "operation": "compare",
+      "before": "C08_reorder.csv",
+      "expected_status": "contract_violated",
+      "required_codes": [],
+      "options": {
+        "key": [
+          "id"
+        ]
+      },
+      "note": "row order change, zero cell changes",
+      "after": "C08_reorder.after.csv"
+    },
+    {
+      "id": "C09_unicode",
+      "operation": "compare",
+      "before": "C09_unicode.csv",
+      "expected_status": "contract_violated",
+      "required_codes": [
+        "CELL_CHANGED"
+      ],
+      "options": {
+        "key": [
+          "id"
+        ]
+      },
+      "note": "",
+      "after": "C09_unicode.after.csv"
+    },
+    {
+      "id": "C10_emptyquote",
+      "operation": "compare",
+      "before": "C10_emptyquote.csv",
+      "expected_status": "contract_satisfied",
+      "required_codes": [],
+      "options": {
+        "key": [
+          "id"
+        ]
+      },
+      "note": "",
+      "after": "C10_emptyquote.after.csv"
+    },
+    {
+      "id": "C11_decimal",
+      "operation": "compare",
+      "before": "C11_decimal.csv",
+      "expected_status": "contract_satisfied",
+      "required_codes": [
+        "CELL_CHANGED"
+      ],
+      "options": {
+        "key": [
+          "id"
+        ],
+        "contract": "decimal.json"
+      },
+      "note": "one allowed cell change",
+      "after": "C11_decimal.after.csv"
+    },
+    {
+      "id": "C12_decimalstrict",
+      "operation": "compare",
+      "before": "C12_decimalstrict.csv",
+      "expected_status": "contract_violated",
+      "required_codes": [
+        "CELL_CHANGED"
+      ],
+      "options": {
+        "key": [
+          "id"
+        ]
+      },
+      "note": "",
+      "after": "C12_decimalstrict.after.csv"
+    },
+    {
+      "id": "C13_date",
+      "operation": "compare",
+      "before": "C13_date.csv",
+      "expected_status": "contract_violated",
+      "required_codes": [
+        "CELL_CHANGED"
+      ],
+      "options": {
+        "key": [
+          "id"
+        ]
+      },
+      "note": "suspected DATE_LIKE_CHANGE; synthetic not observed app output",
+      "after": "C13_date.after.csv"
+    },
+    {
+      "id": "C14_exponent",
+      "operation": "compare",
+      "before": "C14_exponent.csv",
+      "expected_status": "contract_violated",
+      "required_codes": [
+        "CELL_CHANGED"
+      ],
+      "options": {
+        "key": [
+          "id"
+        ]
+      },
+      "note": "",
+      "after": "C14_exponent.after.csv"
+    },
+    {
+      "id": "C15_encoding",
+      "operation": "compare",
+      "before": "C15_encoding.csv",
+      "expected_status": "contract_satisfied",
+      "required_codes": [],
+      "options": {
+        "key": [
+          "id"
+        ],
+        "after_encoding": "windows-1252"
+      },
+      "note": "",
+      "after": "C15_encoding.after.csv"
+    },
+    {
+      "id": "C16_whitespace",
+      "operation": "compare",
+      "before": "C16_whitespace.csv",
+      "expected_status": "contract_violated",
+      "required_codes": [
+        "CELL_CHANGED"
+      ],
+      "options": {
+        "key": [
+          "id"
+        ]
+      },
+      "note": "",
+      "after": "C16_whitespace.after.csv"
+    },
+    {
+      "id": "C17_composite",
+      "operation": "compare",
+      "before": "C17_composite.csv",
+      "expected_status": "contract_satisfied",
+      "required_codes": [],
+      "options": {
+        "key": [
+          "id",
+          "part"
+        ]
+      },
+      "note": "",
+      "after": "C17_composite.after.csv"
+    },
+    {
+      "id": "C18_emptykey",
+      "operation": "compare",
+      "before": "C18_emptykey.csv",
+      "expected_status": "incomplete",
+      "required_codes": [],
+      "options": {
+        "key": [
+          "id"
+        ]
+      },
+      "note": "",
+      "after": "C18_emptykey.after.csv"
+    },
+    {
+      "id": "C19_badshape",
+      "operation": "compare",
+      "before": "C19_badshape.csv",
+      "expected_status": "incomplete",
+      "required_codes": [],
+      "options": {
+        "key": [
+          "id"
+        ]
+      },
+      "note": "",
+      "after": "C19_badshape.after.csv"
+    },
+    {
+      "id": "C20_columnreorder",
+      "operation": "compare",
+      "before": "C20_columnreorder.csv",
+      "expected_status": "contract_violated",
+      "required_codes": [],
+      "options": {
+        "key": [
+          "id"
+        ]
+      },
+      "note": "column order changed, no matched cell changes",
+      "after": "C20_columnreorder.after.csv"
+    },
+    {
+      "id": "K01_length",
+      "operation": "scan",
+      "before": "K01_length.csv",
+      "expected_status": "findings",
+      "required_codes": [],
+      "options": {
+        "contract": "length.json"
+      },
+      "note": "length violation + leading-zero warning"
+    },
+    {
+      "id": "K02_required",
+      "operation": "scan",
+      "before": "K02_required.csv",
+      "expected_status": "findings",
+      "required_codes": [],
+      "options": {
+        "contract": "length.json"
+      },
+      "note": "required and length fail"
+    },
+    {
+      "id": "K03_integer",
+      "operation": "scan",
+      "before": "K03_integer.csv",
+      "expected_status": "findings",
+      "required_codes": [],
+      "options": {
+        "contract": "integer.json"
+      },
+      "note": "integer type violation"
+    },
+    {
+      "id": "K04_unknown",
+      "operation": "scan",
+      "before": "K04_unknown.csv",
+      "expected_status": "incomplete",
+      "required_codes": [],
+      "options": {
+        "contract": "unknown.json"
+      },
+      "note": ""
+    },
+    {
+      "id": "K05_boolversion",
+      "operation": "scan",
+      "before": "K05_boolversion.csv",
+      "expected_status": "incomplete",
+      "required_codes": [],
+      "options": {
+        "contract": "boolversion.json"
+      },
+      "note": ""
+    },
+    {
+      "id": "K06_duplicate",
+      "operation": "scan",
+      "before": "K06_duplicate.csv",
+      "expected_status": "incomplete",
+      "required_codes": [],
+      "options": {
+        "contract": "dupeconfig.json"
+      },
+      "note": ""
+    },
+    {
+      "id": "K07_missingcolumn",
+      "operation": "scan",
+      "before": "K07_missingcolumn.csv",
+      "expected_status": "findings",
+      "required_codes": [],
+      "options": {
+        "contract": "missingcol.json"
+      },
+      "note": ""
+    },
+    {
+      "id": "K08_invalid_equal",
+      "operation": "compare",
+      "before": "K08_invalid_equal.csv",
+      "expected_status": "contract_violated",
+      "required_codes": [],
+      "options": {
+        "key": [
+          "id"
+        ],
+        "contract": "integer.json"
+      },
+      "note": "equal but schema invalid",
+      "after": "K08_invalid_equal.after.csv"
+    },
+    {
+      "id": "K09_reorder_allowed",
+      "operation": "compare",
+      "before": "K09_reorder_allowed.csv",
+      "expected_status": "contract_satisfied",
+      "required_codes": [],
+      "options": {
+        "key": [
+          "id"
+        ],
+        "contract": "reorder.json"
+      },
+      "note": "observed row reorder allowed",
+      "after": "K09_reorder_allowed.after.csv"
+    },
+    {
+      "id": "K10_decimal_key",
+      "operation": "compare",
+      "before": "K10_decimal_key.csv",
+      "expected_status": "incomplete",
+      "required_codes": [],
+      "options": {
+        "key": [
+          "id"
+        ],
+        "contract": "keydecimal.json"
+      },
+      "note": "",
+      "after": "K10_decimal_key.after.csv"
+    }
+  ]
+}

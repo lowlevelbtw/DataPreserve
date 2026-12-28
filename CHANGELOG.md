@@ -1,0 +1,54 @@
+# Changelog
+
+All notable changes to DataPreserve are documented in this file.
+
+## [0.1.0.dev8] - Development candidate (static gates)
+
+- Minimal annotation/naming and test formatting fixes for Ruff and mypy.
+- Added Linux static CI checks and hash-pinned CI tooling.
+- Runtime behavior is unchanged; no public release or license grant.
+
+## [0.1.0.dev7] - Development candidate (M4)
+
+- Command-specific sanitized usage help and actionable source diagnostics.
+- Numeric record/line coordinates for selected grammar and shape failures.
+- Deterministic end-to-end keyed corruption/unchanged control workflow.
+- Current start guide and draft cross-platform native/coverage CI; original phase
+  files retained. No license grant or public release.
+
+## [0.1.0.dev6] - Development candidate (M3)
+
+- Source distribution includes preserved Phase 0 artifacts, synthetic fixtures, native tests, and current usage guide. Wheel description is current usage rather than the historical README.
+- Faster control-category search with equivalent Unicode code-point membership.
+- Human reports distinguish unavailable assessments from actual equality results.
+- No released version, supported-platform claim, or license grant.
+
+## [0.1.0.dev5] - 2026-12-28 (M2 local development checkpoint)
+
+- Added scan, compare, immutable result model, bounded redacted reports and CLI.
+- Added native fixture and functional acceptance checks. See docs/M2-usage.md.
+- Reconstructed following cloud rollback; rerun tests recorded. No release or license grants.
+
+## [0.1.0.dev4] - 2026-12-23 (M1 Foundation Revision 04 — Adversarial Hardening)
+
+### Fixed
+- **P1 (`csv_reader.py`)**: `parse_csv_text` now rejects impossible `byte_count` values smaller than the minimum encoded byte length of `decoded.text` (`len(text)` for UTF-8/Windows-1252, `2 * len(text)` for UTF-16) and rejects malformed `sha256` strings (must be 64 lowercase hex chars).
+- **P2 (`csv_reader.py`)**: `parse_csv_snapshot` now verifies `hashlib.sha256(snapshot.raw_bytes).hexdigest() == snapshot.sha256` (`snapshot_sha256_mismatch`), preventing forged digests in manually constructed `SourceSnapshot` instances.
+- **P7 (`model.py`)**: `Record.__post_init__` and `Table.__post_init__` now defensively convert mutable sequences (`cells`, `headers`, `rows`, `line_terminators`, `case_fold_header_collisions`) to immutable tuples, eliminating all remaining public-constructor aliasing.
+- **P8 (`csv_reader.py`)**: `_scan_grammar` now rejects unpaired UTF-16 surrogate code points (`U+D800`–`U+DFFF`) passed directly via `DecodedText` (`invalid_unicode_surrogate`).
+- **P15 (`contract.py`)**: `parse_contract_bytes` now enforces `len(columns) <= limits.max_columns` (`column_limit_exceeded`) and `len(col_name) <= limits.max_field_chars` (`field_length_limit_exceeded`).
+
+### Added
+- `tests/unit/test_m1_r04_hardening.py` and `docs/M1-remediation-r04.md`.
+
+### Preserved
+- All 99 original Phase 0 non-manifest files (`PHASE0_SHA256SUMS`), all prior r02/r03 test files, and all prior archives (`v0.1`, `r02`, `r03`) preserved byte-for-byte.
+
+## [0.1.0.dev3] - 2026-12-19 (M1 Foundation Revision 03 — Targeted Remediation)
+- Closed `DP-M1-007` and `DP-M1-008`; integrated `test_independent_probes.py` (seed `417628`).
+
+## [0.1.0.dev2] - 2026-12-19 (M1 Foundation Revision 02 — Remediation)
+- Closed `DP-M1-001` through `DP-M1-004`, mitigated `DP-M1-005`, addressed `DP-M1-006`, and implemented `A-07`/`A-08`.
+
+## [0.1.0.dev1] - 2026-12-19 (M1 Foundation — Initial)
+- Initial M1 foundation (`model.py`, `limits.py`, `source.py`, `decoding.py`, `csv_reader.py`, `contract.py`).

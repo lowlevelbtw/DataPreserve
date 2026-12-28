@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "columns": {
+    "value": {
+      "type": "text",
+      "length": 5,
+      "required": true
+    }
+  }
+}

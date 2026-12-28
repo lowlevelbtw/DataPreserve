@@ -1,0 +1,253 @@
+running sdist
+running egg_info
+writing src/datapreserve.egg-info/PKG-INFO
+writing dependency_links to src/datapreserve.egg-info/dependency_links.txt
+writing entry points to src/datapreserve.egg-info/entry_points.txt
+writing top-level names to src/datapreserve.egg-info/top_level.txt
+reading manifest file 'src/datapreserve.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+no previously-included directories found matching 'evidence'
+no previously-included directories found matching 'build'
+warning: no previously-included files matching '*.py[cod]' found anywhere in distribution
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+writing manifest file 'src/datapreserve.egg-info/SOURCES.txt'
+running check
+creating datapreserve-0.1.0.dev7
+creating datapreserve-0.1.0.dev7/.github
+creating datapreserve-0.1.0.dev7/docs
+creating datapreserve-0.1.0.dev7/fixtures
+creating datapreserve-0.1.0.dev7/prompts
+creating datapreserve-0.1.0.dev7/scripts
+creating datapreserve-0.1.0.dev7/src/datapreserve
+creating datapreserve-0.1.0.dev7/src/datapreserve.egg-info
+creating datapreserve-0.1.0.dev7/tests
+creating datapreserve-0.1.0.dev7/tests/property
+creating datapreserve-0.1.0.dev7/tests/unit
+copying files to datapreserve-0.1.0.dev7...
+copying CHANGELOG.md -> datapreserve-0.1.0.dev7
+copying CONTRIBUTING.md -> datapreserve-0.1.0.dev7
+copying MANIFEST.in -> datapreserve-0.1.0.dev7
+copying PHASE0_SHA256SUMS -> datapreserve-0.1.0.dev7
+copying README.md -> datapreserve-0.1.0.dev7
+copying SECURITY.md -> datapreserve-0.1.0.dev7
+copying START-HERE.md -> datapreserve-0.1.0.dev7
+copying pyproject.toml -> datapreserve-0.1.0.dev7
+copying .github/README.md -> datapreserve-0.1.0.dev7/.github
+copying docs/01-research.md -> datapreserve-0.1.0.dev7/docs
+copying docs/02-specification.md -> datapreserve-0.1.0.dev7/docs
+copying docs/03-architecture.md -> datapreserve-0.1.0.dev7/docs
+copying docs/04-security.md -> datapreserve-0.1.0.dev7/docs
+copying docs/05-verification.md -> datapreserve-0.1.0.dev7/docs
+copying docs/06-governance.md -> datapreserve-0.1.0.dev7/docs
+copying docs/M1-ambiguities.md -> datapreserve-0.1.0.dev7/docs
+copying docs/M1-clarifications-r02.md -> datapreserve-0.1.0.dev7/docs
+copying docs/M1-evidence.md -> datapreserve-0.1.0.dev7/docs
+copying docs/M1-remediation-r02.md -> datapreserve-0.1.0.dev7/docs
+copying docs/M1-remediation-r03.md -> datapreserve-0.1.0.dev7/docs
+copying docs/M1-remediation-r04.md -> datapreserve-0.1.0.dev7/docs
+copying docs/M1-security-boundaries.md -> datapreserve-0.1.0.dev7/docs
+copying docs/M2-usage.md -> datapreserve-0.1.0.dev7/docs
+copying docs/M4-release-gates.md -> datapreserve-0.1.0.dev7/docs
+copying docs/USAGE.md -> datapreserve-0.1.0.dev7/docs
+copying fixtures/C01_zero.after.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C01_zero.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C02_precision.after.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C02_precision.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C03_quote.after.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C03_quote.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C04_delete.after.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C04_delete.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C05_dupe.after.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C05_dupe.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C06_keychange.after.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C06_keychange.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C07_headeronly.after.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C07_headeronly.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C08_reorder.after.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C08_reorder.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C09_unicode.after.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C09_unicode.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C10_emptyquote.after.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C10_emptyquote.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C11_decimal.after.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C11_decimal.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C12_decimalstrict.after.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C12_decimalstrict.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C13_date.after.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C13_date.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C14_exponent.after.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C14_exponent.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C15_encoding.after.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C15_encoding.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C16_whitespace.after.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C16_whitespace.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C17_composite.after.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C17_composite.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C18_emptykey.after.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C18_emptykey.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C19_badshape.after.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C19_badshape.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C20_columnreorder.after.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/C20_columnreorder.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/K01_length.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/K02_required.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/K03_integer.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/K04_unknown.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/K05_boolversion.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/K06_duplicate.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/K07_missingcolumn.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/K08_invalid_equal.after.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/K08_invalid_equal.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/K09_reorder_allowed.after.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/K09_reorder_allowed.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/K10_decimal_key.after.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/K10_decimal_key.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S01_text.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S02_zero.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S03_allzero.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S04_long.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S05_exponent.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S06_date.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S07_formula.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S08_unicode.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S09_replacement.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S10_control.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S11_utf8bom.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S12_utf16.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S13_cp1252.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S14_badutf8.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S15_badquote.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S16_unclosed.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S17_postquote.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S18_ragged.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S19_dupeheader.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S20_empty.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S21_headeronly.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S22_multiline.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S23_nul.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S24_semicolon.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S25_ambiguous.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S26_blankrecord.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S27_blankcells.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/S28_nulltokens.csv -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/boolversion.json -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/decimal.json -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/dupeconfig.json -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/index.json -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/integer.json -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/keydecimal.json -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/length.json -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/missingcol.json -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/reorder.json -> datapreserve-0.1.0.dev7/fixtures
+copying fixtures/unknown.json -> datapreserve-0.1.0.dev7/fixtures
+copying prompts/GEMINI.md -> datapreserve-0.1.0.dev7/prompts
+copying scripts/benchmark.py -> datapreserve-0.1.0.dev7/scripts
+copying scripts/check_coverage.py -> datapreserve-0.1.0.dev7/scripts
+copying scripts/check_docs.py -> datapreserve-0.1.0.dev7/scripts
+copying scripts/check_package.py -> datapreserve-0.1.0.dev7/scripts
+copying src/datapreserve/__init__.py -> datapreserve-0.1.0.dev7/src/datapreserve
+copying src/datapreserve/__main__.py -> datapreserve-0.1.0.dev7/src/datapreserve
+copying src/datapreserve/classify.py -> datapreserve-0.1.0.dev7/src/datapreserve
+copying src/datapreserve/cli.py -> datapreserve-0.1.0.dev7/src/datapreserve
+copying src/datapreserve/compare.py -> datapreserve-0.1.0.dev7/src/datapreserve
+copying src/datapreserve/contract.py -> datapreserve-0.1.0.dev7/src/datapreserve
+copying src/datapreserve/csv_reader.py -> datapreserve-0.1.0.dev7/src/datapreserve
+copying src/datapreserve/decoding.py -> datapreserve-0.1.0.dev7/src/datapreserve
+copying src/datapreserve/limits.py -> datapreserve-0.1.0.dev7/src/datapreserve
+copying src/datapreserve/model.py -> datapreserve-0.1.0.dev7/src/datapreserve
+copying src/datapreserve/report.py -> datapreserve-0.1.0.dev7/src/datapreserve
+copying src/datapreserve/results.py -> datapreserve-0.1.0.dev7/src/datapreserve
+copying src/datapreserve/scan.py -> datapreserve-0.1.0.dev7/src/datapreserve
+copying src/datapreserve/schema.py -> datapreserve-0.1.0.dev7/src/datapreserve
+copying src/datapreserve/source.py -> datapreserve-0.1.0.dev7/src/datapreserve
+copying src/datapreserve.egg-info/PKG-INFO -> datapreserve-0.1.0.dev7/src/datapreserve.egg-info
+copying src/datapreserve.egg-info/SOURCES.txt -> datapreserve-0.1.0.dev7/src/datapreserve.egg-info
+copying src/datapreserve.egg-info/dependency_links.txt -> datapreserve-0.1.0.dev7/src/datapreserve.egg-info
+copying src/datapreserve.egg-info/entry_points.txt -> datapreserve-0.1.0.dev7/src/datapreserve.egg-info
+copying src/datapreserve.egg-info/top_level.txt -> datapreserve-0.1.0.dev7/src/datapreserve.egg-info
+copying tests/__init__.py -> datapreserve-0.1.0.dev7/tests
+copying tests/property/__init__.py -> datapreserve-0.1.0.dev7/tests/property
+copying tests/property/test_csv_properties.py -> datapreserve-0.1.0.dev7/tests/property
+copying tests/unit/__init__.py -> datapreserve-0.1.0.dev7/tests/unit
+copying tests/unit/test_independent_probes.py -> datapreserve-0.1.0.dev7/tests/unit
+copying tests/unit/test_m1_foundation.py -> datapreserve-0.1.0.dev7/tests/unit
+copying tests/unit/test_m1_r02_remediation.py -> datapreserve-0.1.0.dev7/tests/unit
+copying tests/unit/test_m1_r03_remediation.py -> datapreserve-0.1.0.dev7/tests/unit
+copying tests/unit/test_m1_r04_hardening.py -> datapreserve-0.1.0.dev7/tests/unit
+copying tests/unit/test_m2_workflows.py -> datapreserve-0.1.0.dev7/tests/unit
+copying tests/unit/test_m3_scan_equivalence.py -> datapreserve-0.1.0.dev7/tests/unit
+copying tests/unit/test_m4_workflow.py -> datapreserve-0.1.0.dev7/tests/unit
+Writing datapreserve-0.1.0.dev7/setup.cfg
+Creating tar archive
+removing 'datapreserve-0.1.0.dev7' (and everything under it)
+running bdist_wheel
+running build
+running build_py
+running egg_info
+writing src/datapreserve.egg-info/PKG-INFO
+writing dependency_links to src/datapreserve.egg-info/dependency_links.txt
+writing entry points to src/datapreserve.egg-info/entry_points.txt
+writing top-level names to src/datapreserve.egg-info/top_level.txt
+reading manifest file 'src/datapreserve.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+no previously-included directories found matching 'evidence'
+no previously-included directories found matching 'build'
+warning: no previously-included files matching '*.py[cod]' found anywhere in distribution
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+writing manifest file 'src/datapreserve.egg-info/SOURCES.txt'
+warning: build_py: byte-compiling is disabled, skipping.
+
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/datapreserve
+copying build/lib/datapreserve/decoding.py -> build/bdist.linux-x86_64/wheel/./datapreserve
+copying build/lib/datapreserve/scan.py -> build/bdist.linux-x86_64/wheel/./datapreserve
+copying build/lib/datapreserve/limits.py -> build/bdist.linux-x86_64/wheel/./datapreserve
+copying build/lib/datapreserve/source.py -> build/bdist.linux-x86_64/wheel/./datapreserve
+copying build/lib/datapreserve/model.py -> build/bdist.linux-x86_64/wheel/./datapreserve
+copying build/lib/datapreserve/contract.py -> build/bdist.linux-x86_64/wheel/./datapreserve
+copying build/lib/datapreserve/__init__.py -> build/bdist.linux-x86_64/wheel/./datapreserve
+copying build/lib/datapreserve/csv_reader.py -> build/bdist.linux-x86_64/wheel/./datapreserve
+copying build/lib/datapreserve/__main__.py -> build/bdist.linux-x86_64/wheel/./datapreserve
+copying build/lib/datapreserve/compare.py -> build/bdist.linux-x86_64/wheel/./datapreserve
+copying build/lib/datapreserve/classify.py -> build/bdist.linux-x86_64/wheel/./datapreserve
+copying build/lib/datapreserve/results.py -> build/bdist.linux-x86_64/wheel/./datapreserve
+copying build/lib/datapreserve/cli.py -> build/bdist.linux-x86_64/wheel/./datapreserve
+copying build/lib/datapreserve/schema.py -> build/bdist.linux-x86_64/wheel/./datapreserve
+copying build/lib/datapreserve/report.py -> build/bdist.linux-x86_64/wheel/./datapreserve
+warning: install_lib: byte-compiling is disabled, skipping.
+
+running install_egg_info
+Copying src/datapreserve.egg-info to build/bdist.linux-x86_64/wheel/./datapreserve-0.1.0.dev7-py3.12.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/datapreserve-0.1.0.dev7.dist-info/WHEEL
+creating '/tmp/tmpwqfxskje/.tmp-79k3gnc7/datapreserve-0.1.0.dev7-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'datapreserve/__init__.py'
+adding 'datapreserve/__main__.py'
+adding 'datapreserve/classify.py'
+adding 'datapreserve/cli.py'
+adding 'datapreserve/compare.py'
+adding 'datapreserve/contract.py'
+adding 'datapreserve/csv_reader.py'
+adding 'datapreserve/decoding.py'
+adding 'datapreserve/limits.py'
+adding 'datapreserve/model.py'
+adding 'datapreserve/report.py'
+adding 'datapreserve/results.py'
+adding 'datapreserve/scan.py'
+adding 'datapreserve/schema.py'
+adding 'datapreserve/source.py'
+adding 'datapreserve-0.1.0.dev7.dist-info/METADATA'
+adding 'datapreserve-0.1.0.dev7.dist-info/WHEEL'
+adding 'datapreserve-0.1.0.dev7.dist-info/entry_points.txt'
+adding 'datapreserve-0.1.0.dev7.dist-info/top_level.txt'
+adding 'datapreserve-0.1.0.dev7.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+Processing ./datapreserve-0.1.0.dev7-py3-none-any.whl
+Installing collected packages: datapreserve
+Successfully installed datapreserve-0.1.0.dev7
+0.1.0.dev7
+datapreserve-0.1.0.dev7-py3-none-any.whl SHA-256 ffcafcc6aaaaa9bdb5b8317aa65ad92030565f592b459262af059209cfef8362
+datapreserve-0.1.0.dev7.tar.gz SHA-256 011cd8ba7af8e27ceb36af3e2b4573f6fecb9f90136d17437f90ba9c5d22dc69

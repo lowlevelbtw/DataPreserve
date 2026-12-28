@@ -1,0 +1,11 @@
+include LICENSE README.md START-HERE.md CHANGELOG.md PHASE0_SHA256SUMS CONTRIBUTING.md SECURITY.md
+recursive-include scripts *.py
+recursive-include requirements *.txt
+include .github/README.md
+recursive-include docs *.md
+include prompts/GEMINI.md
+recursive-include fixtures *.csv *.json
+recursive-include tests *.py
+prune evidence
+prune build
+global-exclude *.py[cod] __pycache__

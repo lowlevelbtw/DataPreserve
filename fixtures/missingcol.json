@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "columns": {
+    "missing": {
+      "type": "text"
+    }
+  }
+}
