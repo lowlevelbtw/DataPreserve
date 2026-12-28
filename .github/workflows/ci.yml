@@ -59,6 +59,16 @@ jobs:
       - run: >-
           python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r requirements/ci-package.txt
       - run: python scripts/check_package.py
+        env:
+          PREVIEW_ARTIFACT_DIR: ${{ runner.temp }}/datapreserve-preview
+      - run: sha256sum -c SHA256SUMS.txt
+        working-directory: ${{ runner.temp }}/datapreserve-preview
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: datapreserve-tested-development-preview
+          path: ${{ runner.temp }}/datapreserve-preview/
+          if-no-files-found: error
+          retention-days: 30
   static:
     runs-on: ubuntu-latest
     steps:

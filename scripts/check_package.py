@@ -58,8 +58,24 @@ def main():
                                     cwd=scratch, env=env, timeout=20)
             assert result.returncode == expected
             assert json.loads(result.stdout)["status"] == status
+        hashes = []
+        output = os.environ.get("PREVIEW_ARTIFACT_DIR")
+        if output:
+            destination = Path(output)
+            if not destination.is_absolute():
+                raise ValueError("PREVIEW_ARTIFACT_DIR must be an absolute new directory")
+            destination.mkdir()
         for artifact in (wheel, sdist):
-            print(f"{artifact.name} SHA-256 {hashlib.sha256(artifact.read_bytes()).hexdigest()}")
+            payload = artifact.read_bytes()
+            digest = hashlib.sha256(payload).hexdigest()
+            hashes.append(f"{digest}  {artifact.name}\n")
+            print(f"{artifact.name} SHA-256 {digest}")
+            if output:
+                with (destination / artifact.name).open("xb") as handle:
+                    handle.write(payload)
+        if output:
+            with (destination / "SHA256SUMS.txt").open("x", encoding="ascii", newline="\n") as handle:
+                handle.writelines(hashes)
 
 
 if __name__ == "__main__":
