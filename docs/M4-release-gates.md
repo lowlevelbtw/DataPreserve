@@ -21,3 +21,5 @@ This checkout is a public source development candidate, not a registry release.
   and documentation. Earlier Apache-2.0/CC0 proposals remain historical.
   Verify the package name and release decision before registration.
 - No GUI, XLSX or registry publication in the CSV MVP without the separate gates.
+
+- See the [original acceptance follow-up](M4-original-acceptance-review.md) for the executed seeded parser counts, monitored offline CLI results, and pinned comparative workflow evidence. Original demand, volunteer and reference-hardware gates remain explicit.
