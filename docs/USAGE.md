@@ -7,7 +7,7 @@ provenance, or guarantee semantic correctness.
 
 ## Run from source
 
-Python 3.11+ is required. Dev9's [dev9 CI run](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52248446228) passed Linux Python 3.11–3.14, Windows Python 3.12, coverage, package and static checks. The macOS job was queued for retry at the time of this update.
+Python 3.11+ is required. The [prior dev9 CI run](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52269477585) passed all nine jobs, including native Linux, Windows and macOS tests. Dev10 has a new heuristic revision and requires fresh verification.
 
 For a source checkout, open a terminal in the repository root (the folder
 containing `src` and `fixtures`). Configure the current terminal session:
@@ -28,7 +28,7 @@ needs only Python and pip, not a compiler, build backend, or network. On Linux
 ```sh
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install --no-index --no-deps /path/to/datapreserve-0.1.0.dev9-py3-none-any.whl
+python -m pip install --no-index --no-deps /path/to/datapreserve-0.1.0.dev10-py3-none-any.whl
 datapreserve --help
 ```
 
@@ -38,6 +38,17 @@ wheel. Install those build tools with pip's --no-index --find-links option
 before offline source builds. If unavailable, use the already-built wheel.
 The example fixture files are in the source distribution, not the runtime
 wheel.
+
+## Textual risk and difference hints
+
+Dev10 adds full slash/hyphen date-like spellings, such as `03/04/2025`,
+`31-12-25` and `2025/12/31`, to the existing narrow warning patterns. These
+are textual risk hints, not calendar validation, date inference or coercion.
+If both changed strings are exponent-shaped (for example `1E5` and
+`1.00E+05`), compare reports `SCI_NOTATION_TEXT_CHANGED`. This does not
+assert numeric equality or the cause of the difference. The original
+`SCI_NOTATION_SHAPE_CHANGED` still means exactly one side is exponent-shaped.
+Exact-string comparison, findings and contract decisions are unchanged.
 
 ## Practice: before → export → compare
 

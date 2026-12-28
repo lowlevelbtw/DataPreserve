@@ -4,10 +4,8 @@ Find possible CSV conversion risks before editing a spreadsheet. Then compare
 the original and exported CSV to see exactly which cell strings, rows, columns,
 or order changed. No network integration, conversion, or automatic repair.
 
-**Public source development preview, 0.1.0.dev9.** Licensed under MIT. This
-is the CSV-only prototype. The [dev9 CI run](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52248446228) passed Linux (Python 3.11–3.14), Windows (Python 3.12),
-coverage, static and package jobs; macOS was queued for retry at the time
-of this update. Registry release and a volunteer usability study remain pending.
+**Public source development preview, 0.1.0.dev10.** Licensed under MIT. This
+is the CSV-only prototype. The [prior dev9 CI run](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52269477585) passed all nine Linux, Windows, macOS, coverage, static and package jobs. Dev10 adds date and exponent-text hints; fresh verification is required. Registry release and a volunteer usability study remain pending.
 The original README.md is retained byte-for-byte as historical Phase 0 material.
 
 ## Try it

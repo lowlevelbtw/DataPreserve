@@ -6,7 +6,14 @@ _UNSIGNED = re.compile(r"[0-9]+", re.ASCII)
 _INTEGER = re.compile(r"[+-]?[0-9]+", re.ASCII)
 _EXPONENT = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)[eE][+-]?[0-9]+", re.ASCII)
 _MONTH = r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
-_DATE = re.compile(rf"(?:[0-9]{{1,2}}[/\-][0-9]{{1,2}}|[0-9]{{4}}-[0-9]{{1,2}}-[0-9]{{1,2}}|{_MONTH}[0-9]{{1,2}}|[0-9]{{1,2}}-{_MONTH})", re.ASCII|re.IGNORECASE)
+# Textual date-like spellings, not calendar validity or locale inference.
+_DATE = re.compile(
+    rf"(?:[0-9]{{1,2}}[/\-][0-9]{{1,2}}|"
+    rf"[0-9]{{4}}-[0-9]{{1,2}}-[0-9]{{1,2}}|[0-9]{{4}}/[0-9]{{1,2}}/[0-9]{{1,2}}|"
+    rf"[0-9]{{1,2}}/[0-9]{{1,2}}/(?:[0-9]{{2}}|[0-9]{{4}})|"
+    rf"[0-9]{{1,2}}-[0-9]{{1,2}}-(?:[0-9]{{2}}|[0-9]{{4}})|"
+    rf"{_MONTH}[0-9]{{1,2}}|[0-9]{{1,2}}-{_MONTH})", re.ASCII | re.IGNORECASE,
+)
 _FORMULA_MARKERS = frozenset("=+-@\t\r\n＝＋－＠")
 # Same character classes as control_character(); a C-level search avoids a
 # Python function call for every ordinary character in long clean text.
@@ -53,8 +60,13 @@ def cause_tags(old: str,new: str,*,max_numeric_chars: int=128) -> tuple[str,...]
         tags.append("PRECISION_LOSS_PATTERN")
     if decimals_equivalent(old,new,max_chars=max_numeric_chars):
         tags.append("DECIMAL_REPRESENTATION")
-    if exponent_shape(old)!=exponent_shape(new):
+    old_exponent, new_exponent = exponent_shape(old), exponent_shape(new)
+    if old_exponent != new_exponent:
         tags.append("SCI_NOTATION_SHAPE_CHANGED")
+    elif old_exponent and new_exponent:
+        # Both representations are exponent-shaped. The exact text changed;
+        # this is not evidence of equivalent numbers or spreadsheet provenance.
+        tags.append("SCI_NOTATION_TEXT_CHANGED")
     if date_shape(old) or date_shape(new):
         tags.append("DATE_LIKE_CHANGE")
     if "\ufffd" in new and "\ufffd" not in old:

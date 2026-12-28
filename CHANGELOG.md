@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0.dev10 (source development preview)
+
+- Extend date-like risk patterns to ordinary slash/hyphen full-date spellings, without date parsing, validation or locale inference.
+- Add `SCI_NOTATION_TEXT_CHANGED` when both unequal cells are exponent-shaped, without asserting numeric equivalence or cause. The prior shape-change tag retains its original meaning.
+- Preserve exact matching, contract outcomes, bounded redaction, and original fixtures. Add targeted regression tests based on synthetic spreadsheet conversion diagnostics.
+
 ## 0.1.0.dev9 (source development preview)
 
 - Compare Windows path and descriptor ctime within each stat API while maintaining cross-API identity, size and mtime checks. Preserve fail-closed same-API mutation detection and POSIX checks.

@@ -53,6 +53,15 @@ def compare_original_and_export(original, exported, *, preserve):
     else:
         assert (2, 2) in expected and (3, 2) in expected
         assert any("LEADING_ZERO_LOSS" in f["cause_tags"] for f in report["findings"])
+        # If this actual external app changes date or exponent columns,
+        # the new diagnostic hints must accompany the exact changed cells.
+        for f in report["findings"]:
+            if f["code"] != "CELL_CHANGED":
+                continue
+            if f["column"] == 4:
+                assert "DATE_LIKE_CHANGE" in f["cause_tags"]
+            if f["column"] == 5:
+                assert set(f["cause_tags"]) & {"SCI_NOTATION_SHAPE_CHANGED", "SCI_NOTATION_TEXT_CHANGED"}
     return {
         "original_sha256": hashlib.sha256(original.read_bytes()).hexdigest(),
         "export_sha256": hashlib.sha256(exported.read_bytes()).hexdigest(),
