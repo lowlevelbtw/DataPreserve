@@ -415,15 +415,24 @@ def parse_csv_text(
             "Single-column header contains an unquoted alternate delimiter; specify delimiter explicitly.",
         )
 
-    for col_name in headers:
+    for index, col_name in enumerate(headers, 1):
         if col_name == "" or col_name.strip() == "":
             raise ParseError(
                 "invalid_header",
                 "Header contains an empty or whitespace-only column name.",
+                location=(header_record.record_number, header_record.physical_start_line,
+                          header_record.physical_end_line, index),
             )
 
-    if len(set(headers)) != len(headers):
-        raise ParseError("duplicate_header", "Header contains duplicate exact column names.")
+    seen_headers: set[str] = set()
+    for index, col_name in enumerate(headers, 1):
+        if col_name in seen_headers:
+            raise ParseError(
+                "duplicate_header", "Header contains duplicate exact column names.",
+                location=(header_record.record_number, header_record.physical_start_line,
+                          header_record.physical_end_line, index),
+            )
+        seen_headers.add(col_name)
 
     expected_cols = len(headers)
     data_rows = records[1:]

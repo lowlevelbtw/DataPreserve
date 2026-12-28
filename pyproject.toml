@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "datapreserve"
-version = "0.1.0.dev11"
+version = "0.1.0.dev12"
 description = "Local CSV preflight and exact preservation comparison"
 readme = "docs/USAGE.md"
 license = "MIT"

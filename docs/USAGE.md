@@ -7,7 +7,7 @@ provenance, or guarantee semantic correctness.
 
 ## Run from source
 
-Python 3.11+ is required. The [dev10 runtime CI run](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52295764622) passed all nine jobs, including native Linux, Windows and macOS tests. Dev11 updates build metadata only. Consult the current CI run for hosted package verification.
+Python 3.11+ is required. The [dev10 runtime CI run](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52295764622) passed all nine jobs, including native Linux, Windows and macOS tests. [Dev11 package and platform CI](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52299996376) passed all ten jobs. Dev12 adds redacted invalid header and key locations. Consult the current CI run for verification.
 
 For a source checkout, open a terminal in the repository root (the folder
 containing `src` and `fixtures`). Configure the current terminal session:
@@ -28,7 +28,7 @@ needs only Python and pip, not a compiler, build backend, or network. On Linux
 ```sh
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install --no-index --no-deps /path/to/datapreserve-0.1.0.dev11-py3-none-any.whl
+python -m pip install --no-index --no-deps /path/to/datapreserve-0.1.0.dev12-py3-none-any.whl
 datapreserve --help
 ```
 
@@ -101,7 +101,13 @@ usability study.
 ## Inputs and reports
 
 Repeat --key for exact composite keys, or explicitly use --match position
-instead. Positional matching pairs row numbers, not identities across insertion
+instead. Invalid or duplicate headers identify the offending column; empty
+keys identify the first empty component in declared key order; duplicate keys
+identify the later record that repeats an earlier key (no single column
+asserted). Physical line spans refer to the full record, including multiline
+fields, not cell-level character offsets. A missing key column has no invented
+location. These input errors remain incomplete (exit 2), with raw values omitted.
+Positional matching pairs row numbers, not identities across insertion
 or reordering. Default delimiter is comma; supported names comma, semicolon,
 tab, pipe. UTF-8 with recognized BOM detection; explicit Windows-1252 and
 UTF-16 LE/BE. Scan uses --encoding and --delimiter; compare has

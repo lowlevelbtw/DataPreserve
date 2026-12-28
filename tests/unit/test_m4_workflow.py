@@ -81,3 +81,76 @@ class TestM4Workflow(unittest.TestCase):
         self.assertTrue(json.loads(passed.stdout)["contract_satisfied"])
         self.assertEqual({p: hashlib.sha256(p.read_bytes()).digest() for p in hashes}, hashes)
         self.assertEqual(set(self.root.iterdir()), set(hashes))
+
+    def test_alignment_and_header_diagnostics_are_actionable_and_redacted(self):
+        good = self.write("good.csv", b"id,part,notes\n1,a,ok\n")
+        cases = (
+            ("duplicate_key", b'id,part,notes\nSECRET_KEY,a,"first\nrow"\n2,b,ok\nSECRET_KEY,a,"repeat\nrow"\n',
+             ("id", "part"), (4, 5, 6, None)),
+            ("empty_key", b'id,part,notes\nSECRET_KEY,a,"first\nrow"\n2, ,"empty\ncomponent"\n',
+             ("id", "part"), (3, 4, 5, 2)),
+            ("duplicate_header", b'id,SECRET_HEADER,SECRET_HEADER\n1,a,b\n',
+             ("id",), (1, 1, 1, 3)),
+            ("invalid_header", b'id,"SECRET_HEADER\ncontinued",   \n1,a,b\n',
+             ("id",), (1, 1, 2, 3)),
+            ("duplicate_header", b'id,"SECRET_HEADER\ncontinued","SECRET_HEADER\ncontinued"\n1,a,b\n',
+             ("id",), (1, 1, 3, 3)),
+            # Preserve invalid-header precedence even if a duplicate appears earlier.
+            ("invalid_header", b'id,id, \n1,a,b\n', ("id",), (1, 1, 1, 3)),
+            ("duplicate_key", b'id,part,notes\nSECRET_KEY,a,ok\nSECRET_KEY,b,ok\n',
+             ("id",), (3, 3, 3, None)),
+        )
+        for code, payload, keys, expected in cases:
+            bad = self.write("SECRET_PATH.csv", payload)
+            self.addCleanup(bad.unlink, missing_ok=True)
+            args = tuple(arg for key in keys for arg in ("--key", key))
+            for side in ("before", "after"):
+                with self.subTest(code=code, side=side, expected=expected):
+                    paths = (bad, good) if side == "before" else (good, bad)
+                    result = self.cli("compare", *paths, *args, "--format", "json")
+                    self.assertEqual(result.returncode, 2)
+                    report = json.loads(result.stdout)
+                    self.assertEqual(report["status"], "incomplete")
+                    self.assertFalse(report["complete"])
+                    for flag in ("byte_equal", "table_equal", "contract_satisfied"):
+                        self.assertIsNone(report[flag])
+                    finding, = report["findings"]
+                    self.assertEqual((finding["code"], finding["side"]), (code, side))
+                    self.assertEqual(tuple(finding[k] for k in ("record", "physical_start_line",
+                                     "physical_end_line", "column")), expected)
+                    text = self.cli("compare", *paths, *args)
+                    self.assertEqual(text.returncode, 2)
+                    record, first, last, column = expected
+                    coords = f"{side}, record {record}, physical lines {first}-{last}"
+                    if column is not None:
+                        coords += f", column {column}"
+                    self.assertIn(coords.encode(), text.stdout)
+                    shown = self.cli("compare", *paths, *args, "--format", "json", "--show-values")
+                    self.assertEqual(shown.returncode, 2)
+                    self.assertEqual(shown.stdout, result.stdout)
+                    for output in (result.stdout + result.stderr, text.stdout + text.stderr):
+                        for private in (b"SECRET_KEY", b"SECRET_HEADER", b"SECRET_PATH"):
+                            self.assertNotIn(private, output)
+            if code in ("duplicate_header", "invalid_header"):
+                with self.subTest(code=code, side="scan", expected=expected):
+                    result = self.cli("scan", bad, "--format", "json")
+                    self.assertEqual(result.returncode, 2)
+                    report = json.loads(result.stdout)
+                    self.assertEqual(report["status"], "incomplete")
+                    self.assertFalse(report["complete"])
+                    finding, = report["findings"]
+                    self.assertEqual(finding["code"], code)
+                    self.assertEqual(tuple(finding[k] for k in ("record", "physical_start_line",
+                                     "physical_end_line", "column")), expected)
+
+    def test_missing_key_has_no_invented_location_and_valid_control_passes(self):
+        original = self.write("good.csv", b"id,part\n1,a\n1,b\n")
+        result = self.cli("compare", original, original, "--key", "missing", "--format", "json")
+        self.assertEqual(result.returncode, 2)
+        finding, = json.loads(result.stdout)["findings"]
+        self.assertEqual(finding["code"], "missing_key_column")
+        for field in ("record", "physical_start_line", "physical_end_line", "column"):
+            self.assertIsNone(finding[field])
+        passed = self.cli("compare", original, original, "--key", "id", "--key", "part", "--format", "json")
+        self.assertEqual(passed.returncode, 0)
+        self.assertTrue(json.loads(passed.stdout)["contract_satisfied"])

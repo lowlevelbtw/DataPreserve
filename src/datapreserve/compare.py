@@ -29,10 +29,13 @@ def _index(table: Table,keys: tuple[str,...]) -> dict[tuple[str,...],Record]:
     result={}
     for row in table.rows:
         key=tuple(row.cells[i] for i in indices)
-        if any(not item.strip() for item in key):
-            raise ParseError("empty_key","A record key is empty or whitespace only.")
+        for index,item in zip(indices,key):
+            if not item.strip():
+                raise ParseError("empty_key","A record key is empty or whitespace only.",
+                                 location=(row.record_number,row.physical_start_line,row.physical_end_line,index+1))
         if key in result:
-            raise ParseError("duplicate_key","A record key is not unique.")
+            raise ParseError("duplicate_key","A record key is not unique.",
+                             location=(row.record_number,row.physical_start_line,row.physical_end_line,None))
         result[key]=row
     return result
 

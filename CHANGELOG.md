@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0.dev12 (source development preview)
+
+- Report known header and key problem locations using the existing redacted record, physical line and column fields. Repeated headers identify the later column; repeated keys identify the later record, including composite keys. Empty key components identify their actual column.
+- Preserve error precedence, status/exit codes, exact matching, and unknown coordinates as null. No report schema change.
+
 ## 0.1.0.dev11 (source development preview)
 
 - Migrate deprecated setuptools license-table metadata to PEP 639 SPDX MIT metadata, keeping the approved LICENSE byte-for-byte. Require setuptools >=77.0.1 for source builds.

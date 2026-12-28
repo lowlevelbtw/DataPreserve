@@ -4,8 +4,8 @@ Find possible CSV conversion risks before editing a spreadsheet. Then compare
 the original and exported CSV to see exactly which cell strings, rows, columns,
 or order changed. No network integration, conversion, or automatic repair.
 
-**Public source development preview, 0.1.0.dev11.** Licensed under MIT. This
-is the CSV-only prototype. The [dev10 runtime CI run](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52295764622) passed all nine jobs including Linux, Windows and macOS. Dev11 migrates package license metadata without changing runtime behavior. Check the current CI run for hosted package verification. Registry release and a volunteer usability study remain pending.
+**Public source development preview, 0.1.0.dev12.** Licensed under MIT. This
+is the CSV-only prototype. The [dev10 runtime CI run](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52295764622) passed all nine jobs including Linux, Windows and macOS. [Dev11 package and platform CI](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52299996376) passed all ten jobs. Dev12 adds redacted locations to known header and key errors; check the current CI run for verification. Registry release and a volunteer usability study remain pending.
 The original README.md is retained byte-for-byte as historical Phase 0 material.
 
 ## Try it
