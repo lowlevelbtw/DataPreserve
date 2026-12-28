@@ -41,12 +41,65 @@ Each synthetic CSV contained exactly 10,485,760 bytes (10 MiB) and 100,000 data 
 
 The [observed console JSONL](../evidence/M4-performance-container-2026-12-28/container.stdout.jsonl) records the actual environment, each invocation and summary. The [hosted raw artifact](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52309315995/artifacts/18055014323) was 12,229 bytes (25 entries), SHA-256 `47edb3aa1397ed14f9df3659ef312ba11ad1f3f404ab55571e5d0ca2f7bdd8be`; its CRC and all 24 listed entry checksums were independently verified. All 25 original text entries (including empty stderr files) are preserved unchanged in the [evidence directory](../evidence/M4-performance-container-2026-12-28/); run `sha256sum -c SHA256SUMS.txt` from that directory to verify the original artifact members. The directory additionally archives the executed workflow, which is not an artifact member. No extrapolation to slower or faster hardware is implied.
 
-## Limited competing local GUI observation
+## Competing GUI observations and custom synthetic fixture
 
-An interactive review of [Calamo's free browser comparison](https://calamo.io/) loaded its built-in 5,000-to-5,069 record sample and observed the visible result: 120 added, 51 removed, 86 changed, 4,863 unchanged rows. Its public page describes key matching, file controls, optional equivalence normalization and client-local processing; locality is the provider's claim, not independently network-monitored here. A later custom-file attempt was blocked by the browser/file-input environment and did not complete. This is a limited manual GUI observation, not a verified custom-fixture correctness comparison, timing benchmark, native desktop test or independent volunteer study.
+An interactive review of [Calamo's free browser comparison](https://calamo.io/) loaded its built-in 5,000-to-5,069 record sample and observed the visible result: 120 added, 51 removed, 86 changed, 4,863 unchanged rows. Its public page describes key matching, file controls, optional equivalence normalization and client-local processing; locality is the provider's claim, not independently network-monitored here. The custom-file attempt on Calamo was blocked by the browser/file-input environment and did not complete. This remains a limited observation of the built-in sample.
+
+A second, **actual browser GUI comparison with custom synthetic data** on December 28, 2026 completed in cloud Chrome using [ExtendsClass CSV compare](https://extendsclass.com/csv-diff.html). The live UI links to [the public WebCSVDiff repository](https://github.com/cyrilbois/WebCSVDiff); its public source HEAD at review was [`8551aff65111656df91c94d2079e5fe41fd63bfd`](https://github.com/cyrilbois/WebCSVDiff/commit/8551aff65111656df91c94d2079e5fe41fd63bfd), but the deployed build ID was not exposed or verified. The site's guide defines a positional, sorted-input row/field comparison and states that comparison happens in the browser. No independent network monitoring was performed. No account, payment, real data or external communication was used.
+
+Both visible editors were replaced through actual paste with these strings (LF-separated, no final newline).
+
+**Before:**
+
+```csv
+id,postal,amount,description
+A,00123,1234567890123456,"red, large"
+B,00042,1.00,"blue, small"
+C,12345,8.50,same
+D,00009,30.00,unchanged
+```
+
+**After:**
+
+```csv
+id,postal,amount,description
+A,123,1234567890123450,"red, large"
+B,00042,1,"blue, small"
+C,12345,8.50,same
+D,00009,30.00,unchanged
+```
+
+Independent expected result from inspection: exactly 3 changed cell strings in 2 data rows (A: postal and amount; B: amount), 2 unchanged data rows (C and D), no added or removed rows and 4 columns. The quoted comma descriptions must remain one field each. This is exact-string comparison, not a decimal-equivalence policy or proof of an actual spreadsheet conversion.
+
+After clicking **Compare**, the GUI's selected **Diff only** mode visibly displayed both of these rows and their differences:
+
+| Physical row | Field 1 | Field 2 | Field 3 | Field 4 |
+|---|---|---|---|---|
+| 2 | A | 00123 != 123 | 1234567890123456 != 1234567890123450 | "red, large" |
+| 3 | B | 00042 | 1.00 != 1 | "blue, small" |
+
+Switching the visible selector to **ALL Rows** displayed the unchanged header as row 1, both changed rows above, row 4 `C 12345 8.50 same`, and row 5 `D 00009 30.00 unchanged`. The result uses generic Field 1–4 headings; the quoted comma descriptions remained individual cells. The observed GUI output matched the independent expectation for this bounded fixture. A separate same-input DataPreserve CLI comparison was actually executed on Linux/Python 3.12.16 using an exact clone of main commit `68975182b38f174cd63777e7a106e22d93beb4ef1f259dfd098159787a88c4ce` (dev12). The command, run from the source checkout with the two fixture files, was:
+
+```sh
+PYTHONPATH=src python -m datapreserve compare before.csv after.csv --key id --format json
+```
+
+Observed exit **1**, complete status `contract_violated`, 4 matched data rows, 3 changed and disallowed cells, 0 row or column additions/removals, no schema violations, no row/column reorder, and no stderr. The three emitted redacted `CELL_CHANGED` records match the independent expectation at physical records/columns (2, 2), (2, 3), (3, 3), with cause tags:
+
+| Physical record | Column | Observed cause tags |
+|---|---|---|
+| 2 | 2 | LEADING_ZERO_LOSS, DECIMAL_REPRESENTATION |
+| 2 | 3 | PRECISION_LOSS_PATTERN |
+| 3 | 3 | DECIMAL_REPRESENTATION |
+
+These tags identify patterns in the actual differences; they are not proof of the responsible spreadsheet or transformation. Report output did not contain raw cell values. The before input (135 bytes) SHA-256 was `6b47dac58571eb13b9673d285ddc89d125a76de303a3ef7c6c30e8b6694ae2c2`; the after input (130 bytes) SHA-256 was `e529359f3526c894e721f8abaad5d4971d60937e24a5700d4aa9f738f0ad6d68`. Both hashes remained unchanged after invocation.
+
+The [exact redacted CLI report](../evidence/M4-custom-gui-cli-2026-12-28.json), 2,801 UTF-8 bytes including its final LF, was preserved byte-for-byte; SHA-256 `f983323229962f77a815e54d0119534bd14a8c83e1d7b9a4cdb54a342ab3a5f0`. This confirms both tools locate the same three exact changed cells in the controlled fixture. The DataPreserve comparison additionally evaluates the declared key contract, redacts raw values, and reports pattern tags; the competing GUI displays raw synthetic values and positional alignment. No speed comparison is implied.
+
+This comparator documents positional row and field alignment. It is not advertised as a keyed comparator, so no reorder, composite-key, duplicate-key or separate key-quality result is attributed to it. This sample does not establish full parser conformance, upstream defects, comparative performance, network locality, human usability, user demand or product adoption. The original requirement to perform a direct competing GUI comparison with custom synthetic content is now technically exercised, rather than inferred from a built-in sample. A prior attempt to open Nifkit CSV Diff at [its public tool page](https://nifkit.com/en/csv-diff/) showed page text but no interactive editors in the cloud browser; no result from that alternative is claimed.
 
 ## Still open under the original specification
 
-- A real study with at least five relevant volunteers, three successful unaided walkthroughs and evidence of recurring workflow demand. The [public testing request](https://github.com/lowlevelbtw/DataPreserve/issues/1) is open; no responses have been received. The limited browser GUI sample above is observed; independent custom-file GUI and Excel observations remain unverified. Headless Calc is not a GUI usability study.
+- A real study with at least five relevant volunteers, three successful unaided walkthroughs and evidence of recurring workflow demand. The [public testing request](https://github.com/lowlevelbtw/DataPreserve/issues/1) is open; no responses have been received. The custom synthetic-input GUI comparison above is verified for one positional comparator; Calamo custom-file and Excel observations remain unverified. Headless Calc and agent-driven comparator testing are not human GUI usability studies.
 - The original numeric performance target is verified with enforced 2-CPU/4-GiB/no-swap Linux container resources as above. A separately provisioned reference VM or dedicated physical machine remains unverified.
 - User demand and comparative workflow preference, human feedback, registry name/rights clearance and the original release signoff remain separate gates. The public development preview does not claim stable release completion.

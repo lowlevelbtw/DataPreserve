@@ -1,0 +1,115 @@
+{
+  "byte_equal": false,
+  "complete": true,
+  "contract_satisfied": false,
+  "counts": {
+    "added_columns": 0,
+    "added_rows": 0,
+    "allowed_cell_changes": 0,
+    "changed_cells": 3,
+    "column_order_changed": false,
+    "disallowed_cell_changes": 3,
+    "matched_rows": 4,
+    "removed_columns": 0,
+    "removed_rows": 0,
+    "row_order_changed": false,
+    "schema_violations": 0
+  },
+  "emitted_count": 3,
+  "finding_totals": {
+    "CELL_CHANGED": 3
+  },
+  "findings": [
+    {
+      "after_column": 2,
+      "after_physical_end_line": 2,
+      "after_physical_start_line": 2,
+      "after_record": 2,
+      "allowed": false,
+      "cause_tags": [
+        "LEADING_ZERO_LOSS",
+        "DECIMAL_REPRESENTATION"
+      ],
+      "code": "CELL_CHANGED",
+      "column": 2,
+      "evidence_kind": "observed",
+      "physical_end_line": 2,
+      "physical_start_line": 2,
+      "record": 2,
+      "severity": "error",
+      "side": "pair"
+    },
+    {
+      "after_column": 3,
+      "after_physical_end_line": 2,
+      "after_physical_start_line": 2,
+      "after_record": 2,
+      "allowed": false,
+      "cause_tags": [
+        "PRECISION_LOSS_PATTERN"
+      ],
+      "code": "CELL_CHANGED",
+      "column": 3,
+      "evidence_kind": "observed",
+      "physical_end_line": 2,
+      "physical_start_line": 2,
+      "record": 2,
+      "severity": "error",
+      "side": "pair"
+    },
+    {
+      "after_column": 3,
+      "after_physical_end_line": 3,
+      "after_physical_start_line": 3,
+      "after_record": 3,
+      "allowed": false,
+      "cause_tags": [
+        "DECIMAL_REPRESENTATION"
+      ],
+      "code": "CELL_CHANGED",
+      "column": 3,
+      "evidence_kind": "observed",
+      "physical_end_line": 3,
+      "physical_start_line": 3,
+      "record": 3,
+      "severity": "error",
+      "side": "pair"
+    }
+  ],
+  "interpretation": {
+    "after": {
+      "bom": null,
+      "byte_count": 130,
+      "columns": 4,
+      "data_records": 4,
+      "delimiter": "comma",
+      "delimiter_explicit": false,
+      "encoding": "utf-8",
+      "line_terminators": [
+        "LF"
+      ],
+      "sha256": "e529359f3526c894e721f8abaad5d4971d60937e24a5700d4aa9f738f0ad6d68"
+    },
+    "before": {
+      "bom": null,
+      "byte_count": 135,
+      "columns": 4,
+      "data_records": 4,
+      "delimiter": "comma",
+      "delimiter_explicit": false,
+      "encoding": "utf-8",
+      "line_terminators": [
+        "LF"
+      ],
+      "sha256": "6b47dac58571eb13b9673d285ddc89d125a76de303a3ef7c6c30e8b6694ae2c2"
+    }
+  },
+  "match_mode": "key",
+  "omitted_count": 0,
+  "operation": "compare",
+  "policy_fingerprint": "2430f1a2ad2982d0067885488a4c89e21ad1d7c83b115ba8f1b20acc88dfaea8",
+  "report_version": 1,
+  "status": "contract_violated",
+  "table_equal": false,
+  "tool_version": "0.1.0.dev12"
+}
