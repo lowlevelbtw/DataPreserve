@@ -14,6 +14,7 @@ This checkout is a public source development candidate, not a registry release.
   actions are pinned to commit SHAs resolved for checkout v7.0.1 (SHA-256 repository support) and setup-python
   v5.6.0; CI tooling wheels for Linux x86_64 Python 3.12 are hash-pinned in requirements/ci-*.txt. Dev9's hosted coverage, package and static jobs passed; see the exact [dev9 CI run](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52248446228). The macOS job was queued for retry at the time of this update.
 - Package inspection and isolated offline install must precede any release.
+- The [hosted Calc diagnostic](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52267369039) on exact dev9 source commit `5f6495101718671ae66a72284f740bddf8fd6fbbcf743447f2d9e6af39b7a6c4` verified a real LibreOffice 7.3.7.2 CSV→XLSX→CSV conversion on two synthetic rows. Automatic import independently changed exactly 10 cell strings; DataPreserve reported all 10 coordinates, with no additional or omitted findings. All-text import returned byte-identical CSV and exit 0. [Redacted report evidence](https://github.com/lowlevelbtw/DataPreserve/blob/main/evidence/M4-calc-roundtrip-2026-12-28.json). This does not establish Excel behavior, direct XLSX support, or human usability.
 - The usage walkthrough is synthetic, not captured Excel behavior. At least
   3 of 5 relevant volunteers must complete it without intervention; not yet done.
 - License: owner approved MIT for original project source, synthetic fixtures

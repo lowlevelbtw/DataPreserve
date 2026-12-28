@@ -47,6 +47,10 @@ Reports omit source paths, headers, keys and values by default. Coordinates
 identify records and physical lines when parsing can establish them reliably.
 Never send personal or proprietary CSVs in support requests.
 
+## Observed spreadsheet workflow
+
+The [hosted Calc diagnostic](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52267369039) used LibreOffice Calc 7.3.7.2 on synthetic data. Automatic CSV→XLSX→CSV conversion changed 10 cells; DataPreserve reported all 10 exact changed-cell coordinates. Importing all fields as text preserved the original CSV byte-for-byte, and the comparison reported no changes. This is one tested application/configuration, not an Excel compatibility claim or direct XLSX support.
+
 ## Development and verification
 
 Test from the source directory:
