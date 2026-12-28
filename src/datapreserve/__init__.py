@@ -37,7 +37,7 @@ from .results import CompareOptions, CompareResult, FileOptions, Finding, ScanOp
 from .scan import scan_file, scan_table
 from .compare import compare_files, compare_tables
 
-__version__ = "0.1.0.dev10"
+__version__ = "0.1.0.dev11"
 
 __all__ = [
     "__version__",

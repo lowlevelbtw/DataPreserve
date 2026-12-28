@@ -4,8 +4,8 @@ Find possible CSV conversion risks before editing a spreadsheet. Then compare
 the original and exported CSV to see exactly which cell strings, rows, columns,
 or order changed. No network integration, conversion, or automatic repair.
 
-**Public source development preview, 0.1.0.dev10.** Licensed under MIT. This
-is the CSV-only prototype. The [prior dev9 CI run](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52269477585) passed all nine Linux, Windows, macOS, coverage, static and package jobs. Dev10 adds date and exponent-text hints; fresh verification is required. Registry release and a volunteer usability study remain pending.
+**Public source development preview, 0.1.0.dev11.** Licensed under MIT. This
+is the CSV-only prototype. The [dev10 runtime CI run](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52295764622) passed all nine jobs including Linux, Windows and macOS. Dev11 migrates package license metadata without changing runtime behavior. Check the current CI run for hosted package verification. Registry release and a volunteer usability study remain pending.
 The original README.md is retained byte-for-byte as historical Phase 0 material.
 
 ## Try it
@@ -47,7 +47,7 @@ Never send personal or proprietary CSVs in support requests.
 
 ## Observed spreadsheet workflow
 
-The [hosted Calc diagnostic](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52267369039) used LibreOffice Calc 7.3.7.2 on synthetic data. Automatic CSV→XLSX→CSV conversion changed 10 cells; DataPreserve reported all 10 exact changed-cell coordinates. Importing all fields as text preserved the original CSV byte-for-byte, and the comparison reported no changes. This is one tested application/configuration, not an Excel compatibility claim or direct XLSX support.
+The [hosted Calc diagnostic](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52295764567) used LibreOffice Calc 7.3.7.2 on synthetic data. Automatic CSV→XLSX→CSV conversion changed 10 cells; DataPreserve reported all 10 exact changed-cell coordinates, adding textual date and exponent hints for four of them. Importing all fields as text preserved the original CSV byte-for-byte, and the comparison reported no changes. This is one tested application/configuration, not an Excel compatibility claim or direct XLSX support.
 
 ## Development and verification
 

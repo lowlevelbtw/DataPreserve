@@ -1,4 +1,5 @@
 """Build wheel + sdist, inspect package membership, install and smoke offline."""
+from email.parser import BytesParser
 import hashlib
 import json
 from pathlib import Path
@@ -14,6 +15,13 @@ from setuptools.build_meta import build_sdist, build_wheel
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def check_license_metadata(metadata):
+    parsed = BytesParser().parsebytes(metadata)
+    assert parsed.get_all("License-Expression") == ["MIT"]
+    assert parsed.get_all("License-File") == ["LICENSE"]
+    assert parsed.get_all("License") is None
+
+
 def main():
     with tempfile.TemporaryDirectory() as tmpdir:
         scratch = Path(tmpdir)
@@ -27,9 +35,18 @@ def main():
             assert not any(n.startswith(("tests/", "fixtures/", "evidence/")) for n in names)
             metadata = archive.read(next(n for n in names if n.endswith("/METADATA")))
             assert b"Requires-Dist:" not in metadata
+            check_license_metadata(metadata)
+            license_paths = [n for n in names if n.endswith(".dist-info/licenses/LICENSE")]
+            assert len(license_paths) == 1
+            assert archive.read(license_paths[0]) == (ROOT / "LICENSE").read_bytes()
         with tarfile.open(sdist, "r:gz") as archive:
             members = archive.getmembers()
             files = {m.name.split("/", 1)[1]: m for m in members if m.isfile()}
+            license_file = archive.extractfile(files["LICENSE"])
+            assert license_file is not None and license_file.read() == (ROOT / "LICENSE").read_bytes()
+            package_info = archive.extractfile(files["PKG-INFO"])
+            assert package_info is not None
+            check_license_metadata(package_info.read())
             for line in (ROOT / "PHASE0_SHA256SUMS").read_text(encoding="utf-8").splitlines():
                 digest, path = line.split("  ", 1)
                 payload = archive.extractfile(files[path])

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0.dev11 (source development preview)
+
+- Migrate deprecated setuptools license-table metadata to PEP 639 SPDX MIT metadata, keeping the approved LICENSE byte-for-byte. Require setuptools >=77.0.1 for source builds.
+- Verify both wheel and source archive license metadata and packaged license bytes; preserve all original Phase 0 files. Runtime behavior and dependency requirements are unchanged.
+
 ## 0.1.0.dev10 (source development preview)
 
 - Extend date-like risk patterns to ordinary slash/hyphen full-date spellings, without date parsing, validation or locale inference.

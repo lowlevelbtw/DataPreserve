@@ -55,6 +55,14 @@ jobs:
       - run: python scripts/check_coverage.py coverage.json
   package:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - backend: locked
+            lockfile: requirements/ci-package.txt
+          - backend: minimum
+            lockfile: requirements/ci-package-minimum.txt
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -63,13 +71,18 @@ jobs:
         with:
           python-version: '3.12'
       - run: >-
-          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r requirements/ci-package.txt
+          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r ${{ matrix.lockfile }}
       - run: python scripts/check_package.py
+        if: matrix.backend == 'minimum'
+      - run: python scripts/check_package.py
+        if: matrix.backend == 'locked'
         env:
           PREVIEW_ARTIFACT_DIR: ${{ runner.temp }}/datapreserve-preview
       - run: sha256sum -c SHA256SUMS.txt
+        if: matrix.backend == 'locked'
         working-directory: ${{ runner.temp }}/datapreserve-preview
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: matrix.backend == 'locked'
         with:
           name: datapreserve-tested-development-preview
           path: ${{ runner.temp }}/datapreserve-preview/

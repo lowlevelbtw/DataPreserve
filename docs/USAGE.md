@@ -7,7 +7,7 @@ provenance, or guarantee semantic correctness.
 
 ## Run from source
 
-Python 3.11+ is required. The [prior dev9 CI run](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52269477585) passed all nine jobs, including native Linux, Windows and macOS tests. Dev10 has a new heuristic revision and requires fresh verification.
+Python 3.11+ is required. The [dev10 runtime CI run](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52295764622) passed all nine jobs, including native Linux, Windows and macOS tests. Dev11 updates build metadata only. Consult the current CI run for hosted package verification.
 
 For a source checkout, open a terminal in the repository root (the folder
 containing `src` and `fixtures`). Configure the current terminal session:
@@ -28,12 +28,12 @@ needs only Python and pip, not a compiler, build backend, or network. On Linux
 ```sh
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install --no-index --no-deps /path/to/datapreserve-0.1.0.dev10-py3-none-any.whl
+python -m pip install --no-index --no-deps /path/to/datapreserve-0.1.0.dev11-py3-none-any.whl
 datapreserve --help
 ```
 
 A source build is different: a fresh Python environment may lack the build
-backend. Use a local wheelhouse with verified compatible setuptools >=68 and
+backend. Use a local wheelhouse with verified compatible setuptools >=77.0.1 and
 wheel. Install those build tools with pip's --no-index --find-links option
 before offline source builds. If unavailable, use the already-built wheel.
 The example fixture files are in the source distribution, not the runtime
