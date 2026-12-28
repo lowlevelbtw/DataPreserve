@@ -1,0 +1,21 @@
+{
+  "compare": {
+    "deterministic": true,
+    "max_rss_kib": 189144,
+    "median_seconds": 3.7587746410000022,
+    "passed": true,
+    "rss_limit_kib": 524288,
+    "time_limit_seconds": 20,
+    "worst_seconds": 3.796310670000004
+  },
+  "pass": true,
+  "scan": {
+    "deterministic": true,
+    "max_rss_kib": 133572,
+    "median_seconds": 2.101895017000004,
+    "passed": true,
+    "rss_limit_kib": 262144,
+    "time_limit_seconds": 10,
+    "worst_seconds": 2.1267461859999983
+  }
+}

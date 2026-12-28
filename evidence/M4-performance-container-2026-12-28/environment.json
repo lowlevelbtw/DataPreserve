@@ -1,0 +1,36 @@
+{
+  "constraints": {
+    "affinity": [
+      0,
+      1
+    ],
+    "cpu.max": "200000 100000",
+    "cpuset.cpus.effective": "0-1",
+    "memory.max": "4294967296",
+    "memory.swap.max": "0"
+  },
+  "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+  "fixtures": [
+    {
+      "bytes": 10485760,
+      "name": "before.csv",
+      "sha256": "ebbee8c9d454bb2dec6e3730c6cf4de5a222d650817503aa79072e3eed5710b9"
+    },
+    {
+      "bytes": 10485760,
+      "name": "after.csv",
+      "sha256": "308c87ea2e3d581fbb3033ca3171957eafebb55583b6ac13804e0c7b6855142e"
+    }
+  ],
+  "image_digest": "docker.io/library/python@sha256:139b4d7d7a59d354cc889099e972f4b3e1652b71ee03209024e74c76660d8ac7",
+  "monotonic_clock": "namespace(implementation='clock_gettime(CLOCK_MONOTONIC)', monotonic=True, adjustable=False, resolution=1e-09)",
+  "mutation_index_zero_based": 54321,
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.36",
+  "python": "3.12.16 (main, Dec 19 2026, 03:03:38) [GCC 12.2.0]",
+  "rss_units": "Linux ru_maxrss KiB",
+  "samples_per_operation": 3,
+  "source_base": "93e55d83a151856b5e8e6ebf87aa0d947eecc1041adfc7dd3d55fb3263cf342e",
+  "workflow_commit": "c8401939b5e11fddc3518592ccc90dd6dfc837523782cc93414630b6d456cda4",
+  "workload_bytes_each": 10485760,
+  "workload_data_rows": 100000
+}
