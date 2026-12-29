@@ -58,7 +58,16 @@ def _write(text: str,output: str|None) -> int:
         try:
             sys.stdout.write(text)
             sys.stdout.flush()
-        except (OSError,UnicodeError):
+        except OSError:
+            # A failed buffered stream can otherwise fail to flush again at
+            # interpreter shutdown, replacing exit 3 with CPython exit 120.
+            # The CLI cannot deliver any further report on an unusable stream.
+            try:
+                sys.stdout.close()
+            except (OSError,ValueError):
+                pass
+            return 3
+        except UnicodeError:
             return 3
         return 0
     try:

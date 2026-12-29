@@ -6,7 +6,10 @@ payloads and the original SHA-256 manifest byte-for-byte. The original
 `cf53a2454c0e8dea7941d1f6807352826c4317e6ba701757bfeb616435f773c6`.
 All 99 file digests and corresponding Git blobs matched the original public
 main before this follow-up; the original manifest is `PHASE0_SHA256SUMS`.
-Runtime behavior is unchanged by this verification/documentation follow-up.
+The first verification/documentation candidate did not change runtime.
+Final review subsequently corrected a genuine documented output-failure
+exit-code defect in dev13; parsing, comparison, schemas and findings remain
+unchanged apart from the reported tool version.
 
 ## Reproducible checks
 
@@ -18,8 +21,9 @@ not simulations of human users or spreadsheet behavior.
 
 - `python scripts/check_original_acceptance.py native` compares actual CLI
   output after CRLF→LF normalization to the previously observed exact
-  custom-comparator reference report, exercises a hardlink alias and output
-  open error, and on POSIX exercises OS-enforced partial output write failure
+  custom-comparator reference report (updating only tool_version to the
+  running version), exercises a hardlink alias, closed stdout consumer and
+  output open error, and on POSIX exercises OS-enforced partial output write failure
   and actual OS SIGINT delivered at a deterministic scan-entry synchronization
   point. Windows explicitly reports the POSIX-only checks as not applicable.
 - `python scripts/check_original_acceptance.py resources` checks default cap
@@ -73,6 +77,12 @@ The Linux Python 3.12 resource matrix passed 30 CLI cases and three numeric
 boundaries; the 200,000 labelled risk cases matched the per-rule figures above.
 Windows did not pretend to run POSIX-only signal/resource-limit checks.
 
+The second exact candidate `61d6e9e56250b9922890935474d0254ecf0776c1939683cb6fdf3ccfa4b2395b`
+passed all ten jobs in [run 52461508937](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52461508937).
+[Actual packaging log evidence](../evidence/M4-source-archive-rebuild-2026-12-29.json)
+records both locked and minimum-backend jobs, including all 21 identical
+wheel entry payloads, two clean installed API/CLI checks and uninstall.
+
 The packaging check now also rebuilds the wheel in a clean extraction of
 the locally generated source archive, compares entry payloads, tests the
 explicit public API and CLI from clean offline installations, and verifies
@@ -81,6 +91,19 @@ inventory is empty at runtime (no Requires-Dist in the wheel). Build tooling
 uses the locked and minimum hash-pinned environments in
 `requirements/ci-package*.txt`; coverage and static tooling have separate
 exact hash locks. This is a dependency inventory, not a software-audit seal.
+
+## Closed stdout regression (dev13)
+
+The exact original runtime's CLI entry point was independently exercised in
+a Linux subprocess after closing its output pipe reader. Baseline: exit
+120 from CPython's second shutdown flush, with a raw BrokenPipeError
+diagnostic. Candidate: exit 3, empty stderr, no false positive report.
+The versioned fix closes the unusable stream after an OSError. The native
+CI acceptance and unit regression start the real CLI with a pipe whose read
+end is already closed; no timing guess, arbitrary remote input or real data
+is used. The dev12 stored report reference remains byte-identical; the
+dev13 check substitutes exactly the tool_version field before comparison,
+then checks native output against that expected byte stream.
 
 ## Outstanding gates and scope
 

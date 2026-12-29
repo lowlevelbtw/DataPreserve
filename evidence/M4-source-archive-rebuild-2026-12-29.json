@@ -1,0 +1,31 @@
+{
+  "source_candidate": "61d6e9e56250b9922890935474d0254ecf0776c1939683cb6fdf3ccfa4b2395b",
+  "run_id": 52461508937,
+  "source": "Actual hosted packaging job log lines, preserved verbatim",
+  "jobs": [
+    {
+      "job_id": 162291278398,
+      "observed_lines": [
+        "2026-12-29T06:05:58.0733602Z Installed public API scan/compare PASS",
+        "2026-12-29T06:06:00.8901783Z Installed public API scan/compare PASS",
+        "2026-12-29T06:06:01.8530849Z Original wheel and clean sdist rebuild: identical archive entry payloads (21 entries)",
+        "2026-12-29T06:06:01.8531733Z Clean source archive rebuild and offline consumer CLI/API PASS",
+        "2026-12-29T06:06:01.8532364Z Both clean consumer installations uninstalled; synthetic input bytes unchanged",
+        "2026-12-29T06:06:01.8533276Z datapreserve-0.1.0.dev12-py3-none-any.whl SHA-256 ad8d18df1ed1e1a4fcc853715c541d4a71a11216d7ccc2be4825bcb6d0fa4739",
+        "2026-12-29T06:06:01.8534248Z datapreserve-0.1.0.dev12.tar.gz SHA-256 5cf9f3d76684c3a1aaa8af7233eeaa730b7b41728c39b4595701a70595cdb1aa"
+      ]
+    },
+    {
+      "job_id": 162291278563,
+      "observed_lines": [
+        "2026-12-29T06:06:08.7652617Z Installed public API scan/compare PASS",
+        "2026-12-29T06:06:11.7038098Z Installed public API scan/compare PASS",
+        "2026-12-29T06:06:12.5028129Z Original wheel and clean sdist rebuild: identical archive entry payloads (21 entries)",
+        "2026-12-29T06:06:12.5029043Z Clean source archive rebuild and offline consumer CLI/API PASS",
+        "2026-12-29T06:06:12.5029673Z Both clean consumer installations uninstalled; synthetic input bytes unchanged",
+        "2026-12-29T06:06:12.5030503Z datapreserve-0.1.0.dev12-py3-none-any.whl SHA-256 ec5468789b8f14c96758f196533d0e9b2dc08b27ca55b448f8b3d72bee19b39f",
+        "2026-12-29T06:06:12.5031437Z datapreserve-0.1.0.dev12.tar.gz SHA-256 c81eeaba9c3b0e771d975a37786b72877d335139e5fb3ce9ec393c403eb172ff"
+      ]
+    }
+  ]
+}

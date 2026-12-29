@@ -14,7 +14,7 @@ import sys
 import tempfile
 import time
 
-from datapreserve import DEFAULT_LIMITS, is_valid_bounded_decimal, is_valid_bounded_integer
+from datapreserve import __version__, DEFAULT_LIMITS, is_valid_bounded_decimal, is_valid_bounded_integer
 import simulate_properties as simulation
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,6 +51,9 @@ def native(root):
     report = run_cli(root, ["compare", before, after, "--key", "id", "--format", "json"])
     normalized = report.stdout.replace(b"\r\n", b"\n")
     expected = (ROOT / "evidence/M4-custom-gui-cli-2026-12-28.json").read_bytes()
+    old_version = b'"tool_version": "0.1.0.dev12"'
+    require(expected.count(old_version) == 1, "reference version field")
+    expected = expected.replace(old_version, f'"tool_version": "{__version__}"'.encode())
     require(report.returncode == 1 and not report.stderr and normalized == expected,
             ("cross_platform_reference", report.returncode, digest(normalized), digest(expected)))
     log(case="cross_platform_reference", sha256=digest(normalized), bytes=len(normalized), platform=sys.platform)
@@ -74,6 +77,20 @@ def native(root):
     require(r.returncode == 3 and not r.stdout and b"could not be written completely" in r.stderr
             and not unavailable.exists(), "output open failure")
     log(case="output_open_failure", exit=r.returncode, report_absent=True)
+
+    # The reader is closed before process creation, so the actual report
+    # write cannot race with closing of the consumer pipe.
+    read_fd, write_fd = os.pipe()
+    os.close(read_fd)
+    try:
+        closed_pipe = subprocess.run(PREFIX+["scan", str(original), "--format", "json"],
+                                     stdout=write_fd, stderr=subprocess.PIPE, cwd=root,
+                                     env=ENV, timeout=20)
+    finally:
+        os.close(write_fd)
+    require(closed_pipe.returncode == 3 and not closed_pipe.stderr,
+            ("closed_stdout_consumer", closed_pipe.returncode, closed_pipe.stderr))
+    log(case="closed_stdout_consumer", exit=closed_pipe.returncode, raw_exception_absent=True)
 
     if os.name == "posix":
         # Genuine OS-enforced write error, rather than a mocked stream.

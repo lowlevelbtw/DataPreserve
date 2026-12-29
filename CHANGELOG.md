@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0.dev13 (source development preview)
+
+- Return the documented operational-error exit 3 when a CLI report's buffered stdout stream becomes unusable; avoid a second failed interpreter-shutdown flush and raw BrokenPipeError warning. Regression uses a real subprocess whose output pipe has no reader.
+- Complete original CSV acceptance follow-up: common normalized report on native platform/version matrix, hardlink output alias, actual POSIX interrupt/write-limit controls, all default resource limits, malformed multi-MiB input, exact synthetic risk metrics and clean sdist rebuild/consumer install/uninstall tests.
+- Preserve original Phase 0 documents and fixture bytes; no changes to parser, compare/scan semantics, contract or report schema. Human demand and stable release gates remain separate.
+
 ## 0.1.0.dev12 (source development preview)
 
 - Report known header and key problem locations using the existing redacted record, physical line and column fields. Repeated headers identify the later column; repeated keys identify the later record, including composite keys. Empty key components identify their actual column.

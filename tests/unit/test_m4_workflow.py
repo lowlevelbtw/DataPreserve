@@ -154,3 +154,20 @@ class TestM4Workflow(unittest.TestCase):
         passed = self.cli("compare", original, original, "--key", "id", "--key", "part", "--format", "json")
         self.assertEqual(passed.returncode, 0)
         self.assertTrue(json.loads(passed.stdout)["contract_satisfied"])
+
+    def test_closed_stdout_consumer_returns_documented_operational_exit(self):
+        original = self.write("original.csv", b"id,amount\nx,001\n")
+        before = original.read_bytes()
+        env = dict(os.environ, PYTHONPATH=str(ROOT / "src"), PYTHONDONTWRITEBYTECODE="1")
+        reader, writer = os.pipe()
+        os.close(reader)
+        try:
+            result = subprocess.run([sys.executable, "-m", "datapreserve", "scan",
+                                     str(original), "--format", "json"],
+                                    cwd=self.root, env=env, stdout=writer,
+                                    stderr=subprocess.PIPE, timeout=20)
+        finally:
+            os.close(writer)
+        self.assertEqual(result.returncode, 3)
+        self.assertEqual(result.stderr, b"")
+        self.assertEqual(original.read_bytes(), before)
