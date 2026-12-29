@@ -59,6 +59,29 @@ may overlap across rules. The original deferred mojibake heuristic is not
 implemented or claimed. No inference of actual damage, actual conversion
 cause, population precision or recall, or application safety follows.
 
+## Hosted evidence
+
+The exact first candidate source `0161444c730029b168ec6fc3ba5ac3a775cffbd1c0b71900f79f8a09e6949dcf`
+passed all ten jobs in [run 52461236967](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52461236967).
+[Observed structured records and timestamps](../evidence/M4-original-acceptance-closure-2026-12-29.json)
+are copied from its actual job logs. All six native platform/version jobs
+matched the common normalized 2,801-byte report SHA-256
+`f983323229962f77a815e54d0119534bd14a8c83e1d7b9a4cdb54a342ab3a5f0`;
+all hardlink aliases were refused and source bytes preserved. All five POSIX
+native jobs passed the actual SIGINT and OS-enforced output-write failure.
+The Linux Python 3.12 resource matrix passed 30 CLI cases and three numeric
+boundaries; the 200,000 labelled risk cases matched the per-rule figures above.
+Windows did not pretend to run POSIX-only signal/resource-limit checks.
+
+The packaging check now also rebuilds the wheel in a clean extraction of
+the locally generated source archive, compares entry payloads, tests the
+explicit public API and CLI from clean offline installations, and verifies
+uninstall leaves the synthetic input files unchanged. The package dependency
+inventory is empty at runtime (no Requires-Dist in the wheel). Build tooling
+uses the locked and minimum hash-pinned environments in
+`requirements/ci-package*.txt`; coverage and static tooling have separate
+exact hash locks. This is a dependency inventory, not a software-audit seal.
+
 ## Outstanding gates and scope
 
 Human demand/usability evidence remains missing: interview at least five

@@ -1,0 +1,663 @@
+{
+  "source_candidate": "0161444c730029b168ec6fc3ba5ac3a775cffbd1c0b71900f79f8a09e6949dcf",
+  "run_id": 52461236967,
+  "source": "GitHub Actions observed job logs; parsed JSON records retain actual timestamps; no simulated outcomes.",
+  "observations": [
+    {
+      "job_id": 162290386236,
+      "name": "native (ubuntu-latest, 3.11)",
+      "native_tests": [
+        "2026-12-29T06:03:58.6495825Z Ran 70 tests in 6.847s"
+      ],
+      "observations": [
+        {
+          "timestamp": "2026-12-29T06:03:58.8438991Z",
+          "bytes": 2801,
+          "case": "cross_platform_reference",
+          "platform": "linux",
+          "sha256": "f983323229962f77a815e54d0119534bd14a8c83e1d7b9a4cdb54a342ab3a5f0"
+        },
+        {
+          "timestamp": "2026-12-29T06:03:58.9267788Z",
+          "case": "hardlink_output_alias",
+          "exit": 2,
+          "inputs_unchanged": true
+        },
+        {
+          "timestamp": "2026-12-29T06:03:59.0091382Z",
+          "case": "output_open_failure",
+          "exit": 3,
+          "report_absent": true
+        },
+        {
+          "timestamp": "2026-12-29T06:03:59.1043482Z",
+          "case": "os_enforced_output_write_failure",
+          "enforced_file_limit": 64,
+          "exit": 3,
+          "partial_bytes": 64
+        },
+        {
+          "timestamp": "2026-12-29T06:03:59.2199861Z",
+          "case": "actual_SIGINT_in_scan",
+          "exit": 130,
+          "report_absent": true
+        },
+        {
+          "timestamp": "2026-12-29T06:03:59.2203388Z",
+          "mode": "native",
+          "platform": "linux",
+          "python": "3.11.18",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "job_id": 162290386285,
+      "name": "native (macos-latest, 3.12)",
+      "native_tests": [
+        "2026-12-29T06:03:57.5737530Z Ran 70 tests in 9.490s"
+      ],
+      "observations": [
+        {
+          "timestamp": "2026-12-29T06:03:58.0748120Z",
+          "bytes": 2801,
+          "case": "cross_platform_reference",
+          "platform": "darwin",
+          "sha256": "f983323229962f77a815e54d0119534bd14a8c83e1d7b9a4cdb54a342ab3a5f0"
+        },
+        {
+          "timestamp": "2026-12-29T06:03:58.2257980Z",
+          "case": "hardlink_output_alias",
+          "exit": 2,
+          "inputs_unchanged": true
+        },
+        {
+          "timestamp": "2026-12-29T06:03:58.3633930Z",
+          "case": "output_open_failure",
+          "exit": 3,
+          "report_absent": true
+        },
+        {
+          "timestamp": "2026-12-29T06:03:58.5177560Z",
+          "case": "os_enforced_output_write_failure",
+          "enforced_file_limit": 64,
+          "exit": 3,
+          "partial_bytes": 64
+        },
+        {
+          "timestamp": "2026-12-29T06:03:58.8030420Z",
+          "case": "actual_SIGINT_in_scan",
+          "exit": 130,
+          "report_absent": true
+        },
+        {
+          "timestamp": "2026-12-29T06:03:58.8043510Z",
+          "mode": "native",
+          "platform": "darwin",
+          "python": "3.12.10",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "job_id": 162290386296,
+      "name": "native (ubuntu-latest, 3.13)",
+      "native_tests": [
+        "2026-12-29T06:03:58.1131710Z Ran 70 tests in 7.644s"
+      ],
+      "observations": [
+        {
+          "timestamp": "2026-12-29T06:03:58.3405455Z",
+          "bytes": 2801,
+          "case": "cross_platform_reference",
+          "platform": "linux",
+          "sha256": "f983323229962f77a815e54d0119534bd14a8c83e1d7b9a4cdb54a342ab3a5f0"
+        },
+        {
+          "timestamp": "2026-12-29T06:03:58.4375149Z",
+          "case": "hardlink_output_alias",
+          "exit": 2,
+          "inputs_unchanged": true
+        },
+        {
+          "timestamp": "2026-12-29T06:03:58.5334419Z",
+          "case": "output_open_failure",
+          "exit": 3,
+          "report_absent": true
+        },
+        {
+          "timestamp": "2026-12-29T06:03:58.6372442Z",
+          "case": "os_enforced_output_write_failure",
+          "enforced_file_limit": 64,
+          "exit": 3,
+          "partial_bytes": 64
+        },
+        {
+          "timestamp": "2026-12-29T06:03:58.7636870Z",
+          "case": "actual_SIGINT_in_scan",
+          "exit": 130,
+          "report_absent": true
+        },
+        {
+          "timestamp": "2026-12-29T06:03:58.7640003Z",
+          "mode": "native",
+          "platform": "linux",
+          "python": "3.13.18",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "job_id": 162290386328,
+      "name": "native (ubuntu-latest, 3.12)",
+      "native_tests": [
+        "2026-12-29T06:03:57.5330132Z Ran 70 tests in 7.449s"
+      ],
+      "observations": [
+        {
+          "timestamp": "2026-12-29T06:03:57.7481447Z",
+          "bytes": 2801,
+          "case": "cross_platform_reference",
+          "platform": "linux",
+          "sha256": "f983323229962f77a815e54d0119534bd14a8c83e1d7b9a4cdb54a342ab3a5f0"
+        },
+        {
+          "timestamp": "2026-12-29T06:03:57.8408703Z",
+          "case": "hardlink_output_alias",
+          "exit": 2,
+          "inputs_unchanged": true
+        },
+        {
+          "timestamp": "2026-12-29T06:03:57.9308881Z",
+          "case": "output_open_failure",
+          "exit": 3,
+          "report_absent": true
+        },
+        {
+          "timestamp": "2026-12-29T06:03:58.0255319Z",
+          "case": "os_enforced_output_write_failure",
+          "enforced_file_limit": 64,
+          "exit": 3,
+          "partial_bytes": 64
+        },
+        {
+          "timestamp": "2026-12-29T06:03:58.2289398Z",
+          "case": "actual_SIGINT_in_scan",
+          "exit": 130,
+          "report_absent": true
+        },
+        {
+          "timestamp": "2026-12-29T06:03:58.2292357Z",
+          "mode": "native",
+          "platform": "linux",
+          "python": "3.12.16",
+          "result": "PASS"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:02.8877828Z",
+          "bytes": 16777215,
+          "case": "file_bytes_below",
+          "elapsed_seconds": 4.478,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "05e2589264867c93e1204da44067a33f841a5b72ef68de1833e7d90171f2aeba"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:03.5344855Z",
+          "bytes": 200000,
+          "case": "rows_below",
+          "elapsed_seconds": 0.644,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "f89d03dc18a85454d1afd5d85a226e74f563eea5014c3514e44e0d0468720818"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:03.6262386Z",
+          "bytes": 1165,
+          "case": "columns_below",
+          "elapsed_seconds": 0.091,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "14cf5bdd4a635086fcb5f2a3e0a8835a3c3a6e5189f9facb02700040da1c5582"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:03.7353435Z",
+          "bytes": 65538,
+          "case": "field_chars_below",
+          "elapsed_seconds": 0.109,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "7201e4c22586d90114535ab0a25a47b6f99d67530cc132c44478d598be77cbab"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:04.1003772Z",
+          "bytes": 1048634,
+          "case": "record_chars_below",
+          "elapsed_seconds": 0.361,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "ffdac5dca6658c8973bb80aad7b4971a1fe4060193f4872abdb79bcf4072492c"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:06.2802062Z",
+          "bytes": 2000054,
+          "case": "cells_below",
+          "elapsed_seconds": 2.175,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "687d0fb74964d5c31799a1c23b16c514d496e8b96703c0bc21aef4ca7fd9564b"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:06.3810608Z",
+          "bytes": 4,
+          "case": "contract_bytes_below",
+          "elapsed_seconds": 0.1,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "2ec165e7b2889ab156f528bbc870e6be60850fe763969662f4693529e9fa6a71"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:06.4761755Z",
+          "bytes": 4,
+          "case": "contract_depth_below",
+          "elapsed_seconds": 0.095,
+          "exit": 2,
+          "expected_finding": "unknown_contract_key",
+          "input_sha256": "2ec165e7b2889ab156f528bbc870e6be60850fe763969662f4693529e9fa6a71"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:06.4762860Z",
+          "accepted": true,
+          "case": "numeric_chars_below",
+          "chars": 127
+        },
+        {
+          "timestamp": "2026-12-29T06:04:06.6052033Z",
+          "bytes": 3998,
+          "case": "detail_findings_below",
+          "elapsed_seconds": 0.126,
+          "exit": 1,
+          "expected_finding": "SCAN_LEADING_ZERO",
+          "input_sha256": "eccb9209e46813ca8580febc293f46d579afedb9455925c44bf15167b9e97d3f"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:11.0831731Z",
+          "bytes": 16777216,
+          "case": "file_bytes_at",
+          "elapsed_seconds": 4.437,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "080ef636e659a6cfbaf4422e13742727c0da0777567ab09c2eece2e9bf9837fc"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:11.7268937Z",
+          "bytes": 200002,
+          "case": "rows_at",
+          "elapsed_seconds": 0.64,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "44f0c3db63ac1569a9e207257ee97f95fd0f5f67bfd6340f44641570cfa5d287"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:11.8256746Z",
+          "bytes": 1170,
+          "case": "columns_at",
+          "elapsed_seconds": 0.098,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "f28e71c0000394cdfd5b797c45880d25cddb803db12bb5846f1540c830f7d5cf"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:11.9428333Z",
+          "bytes": 65539,
+          "case": "field_chars_at",
+          "elapsed_seconds": 0.117,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "38db1e921fe5199a7c177eb713d5fca542e3906abc2522e9a88b2f40456126a7"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:12.3140925Z",
+          "bytes": 1048635,
+          "case": "record_chars_at",
+          "elapsed_seconds": 0.368,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "a7e2960382e2ad1b5d53d85147d5f3b9480ededc1d43514b26cf3796f4721d69"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:14.4496871Z",
+          "bytes": 2000640,
+          "case": "cells_at",
+          "elapsed_seconds": 2.13,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "59f65feb65e728e21a4e7131d513c2f45c0dac6b2d2fb24766cb96c8c048d2d3"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:14.5557347Z",
+          "bytes": 4,
+          "case": "contract_bytes_at",
+          "elapsed_seconds": 0.105,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "2ec165e7b2889ab156f528bbc870e6be60850fe763969662f4693529e9fa6a71"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:14.6561057Z",
+          "bytes": 4,
+          "case": "contract_depth_at",
+          "elapsed_seconds": 0.1,
+          "exit": 2,
+          "expected_finding": "unknown_contract_key",
+          "input_sha256": "2ec165e7b2889ab156f528bbc870e6be60850fe763969662f4693529e9fa6a71"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:14.6562576Z",
+          "accepted": true,
+          "case": "numeric_chars_at",
+          "chars": 128
+        },
+        {
+          "timestamp": "2026-12-29T06:04:14.7835517Z",
+          "bytes": 4002,
+          "case": "detail_findings_at",
+          "elapsed_seconds": 0.125,
+          "exit": 1,
+          "expected_finding": "SCAN_LEADING_ZERO",
+          "input_sha256": "1d8120d79015591d3189ccf85ee7d97e093c0601278b501f15ed56b1b03011c4"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:14.9282246Z",
+          "bytes": 16777217,
+          "case": "file_bytes_above",
+          "elapsed_seconds": 0.102,
+          "exit": 2,
+          "expected_finding": "file_byte_limit_exceeded",
+          "input_sha256": "9dee202913ee0a118c212c83dfce3c21a90e5563c210779392d6133ed68b5a4a"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:15.1856811Z",
+          "bytes": 200004,
+          "case": "rows_above",
+          "elapsed_seconds": 0.253,
+          "exit": 2,
+          "expected_finding": "record_limit_exceeded",
+          "input_sha256": "0a533bd86c941191129e4e51fa837c823335aa4c958eb48fd9e279d605cdcada"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:15.2823768Z",
+          "bytes": 1175,
+          "case": "columns_above",
+          "elapsed_seconds": 0.096,
+          "exit": 2,
+          "expected_finding": "column_limit_exceeded",
+          "input_sha256": "76e4e8f16e49866fc7309e64c4edf418f76dd9a6b1d3a4dafc874e37debe423c"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:15.3969865Z",
+          "bytes": 65540,
+          "case": "field_chars_above",
+          "elapsed_seconds": 0.114,
+          "exit": 2,
+          "expected_finding": "field_length_limit_exceeded",
+          "input_sha256": "d52688894883a32135d58382cefc63fe6309665e14fa208afb667ee9e0968d96"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:15.7546061Z",
+          "bytes": 1048636,
+          "case": "record_chars_above",
+          "elapsed_seconds": 0.354,
+          "exit": 2,
+          "expected_finding": "record_length_limit_exceeded",
+          "input_sha256": "beee2e3d0bb8f8d430f794e12910d9aebff9e9839e3c2fd5ae53754e287427a3"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:16.2861083Z",
+          "bytes": 2000195,
+          "case": "cells_above",
+          "elapsed_seconds": 0.526,
+          "exit": 2,
+          "expected_finding": "cell_limit_exceeded",
+          "input_sha256": "93a1fb55883957321da30a60d9d5ecf66b166aaa65d01bddda241742beea2099"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:16.3845130Z",
+          "bytes": 4,
+          "case": "contract_bytes_above",
+          "elapsed_seconds": 0.098,
+          "exit": 2,
+          "expected_finding": "file_byte_limit_exceeded",
+          "input_sha256": "2ec165e7b2889ab156f528bbc870e6be60850fe763969662f4693529e9fa6a71"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:16.4791140Z",
+          "bytes": 4,
+          "case": "contract_depth_above",
+          "elapsed_seconds": 0.094,
+          "exit": 2,
+          "expected_finding": "contract_depth_limit_exceeded",
+          "input_sha256": "2ec165e7b2889ab156f528bbc870e6be60850fe763969662f4693529e9fa6a71"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:16.4792796Z",
+          "accepted": false,
+          "case": "numeric_chars_above",
+          "chars": 129
+        },
+        {
+          "timestamp": "2026-12-29T06:04:16.6070234Z",
+          "bytes": 4006,
+          "case": "detail_findings_above",
+          "elapsed_seconds": 0.125,
+          "exit": 1,
+          "expected_finding": "SCAN_LEADING_ZERO",
+          "input_sha256": "cf51bbc5fe557187bcf9696433f2ea92d79ce9c8387773c7a0d988b78c8b19a1"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:16.8845327Z",
+          "bytes": 3145758,
+          "case": "malformed_quote_multi_mib",
+          "elapsed_seconds": 0.267,
+          "exit": 2,
+          "expected_finding": "field_length_limit_exceeded",
+          "input_sha256": "04d69e615da032a4deb05b89f886763c9f9c1e5ae8e9a6d7428de9022edc5318"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:17.1521063Z",
+          "bytes": 3145730,
+          "case": "malformed_newline_multi_mib",
+          "elapsed_seconds": 0.262,
+          "exit": 2,
+          "expected_finding": "blank_line",
+          "input_sha256": "d8851d46ac27376556d11f9aa4e8a3695781f56650ae234d01f12fe55fde602b"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:17.4232738Z",
+          "bytes": 3145730,
+          "case": "malformed_delimiter_multi_mib",
+          "elapsed_seconds": 0.266,
+          "exit": 2,
+          "expected_finding": "column_limit_exceeded",
+          "input_sha256": "3f1c02720a55369be561b9de5b79e6c67b1810aff5f40f27c6dbbb580cba6189"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:17.4234422Z",
+          "numeric_boundary_cases": 3,
+          "resource_cli_cases": 30,
+          "result": "PASS"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:17.4235769Z",
+          "mode": "resources",
+          "platform": "linux",
+          "python": "3.12.16",
+          "result": "PASS"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:35.3629302Z",
+          "case": "labelled_risk_metrics",
+          "labelled_cases": 200000,
+          "metrics": {
+            "SCAN_CONTROL": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1,
+              "recall": 1,
+              "tn": 158251,
+              "tp": 41749
+            },
+            "SCAN_DATE_LIKE": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1,
+              "recall": 1,
+              "tn": 175155,
+              "tp": 24845
+            },
+            "SCAN_FORMULA": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1,
+              "recall": 1,
+              "tn": 175078,
+              "tp": 24922
+            },
+            "SCAN_LEADING_ZERO": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1,
+              "recall": 1,
+              "tn": 175074,
+              "tp": 24926
+            },
+            "SCAN_LONG_NUMBER": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1,
+              "recall": 1,
+              "tn": 176838,
+              "tp": 23162
+            },
+            "SCAN_REPLACEMENT": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1,
+              "recall": 1,
+              "tn": 175150,
+              "tp": 24850
+            },
+            "SCAN_SCI_NOTATION": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1,
+              "recall": 1,
+              "tn": 175084,
+              "tp": 24916
+            }
+          },
+          "numeric_prefix_cases": 700000,
+          "scope": "Synthetic rule labels only; no actual spreadsheet or population estimate.",
+          "seed": 20261229
+        },
+        {
+          "timestamp": "2026-12-29T06:04:35.3632677Z",
+          "mode": "risk",
+          "platform": "linux",
+          "python": "3.12.16",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "job_id": 162290386412,
+      "name": "native (windows-latest, 3.12)",
+      "native_tests": [
+        "2026-12-29T06:04:02.4035772Z Ran 70 tests in 9.338s\r",
+        "2026-12-29T06:04:02.4036202Z OK (skipped=1)\r"
+      ],
+      "observations": [
+        {
+          "timestamp": "2026-12-29T06:04:03.0738532Z",
+          "bytes": 2801,
+          "case": "cross_platform_reference",
+          "platform": "win32",
+          "sha256": "f983323229962f77a815e54d0119534bd14a8c83e1d7b9a4cdb54a342ab3a5f0"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:03.1941721Z",
+          "case": "hardlink_output_alias",
+          "exit": 2,
+          "inputs_unchanged": true
+        },
+        {
+          "timestamp": "2026-12-29T06:04:03.3162822Z",
+          "case": "output_open_failure",
+          "exit": 3,
+          "report_absent": true
+        },
+        {
+          "timestamp": "2026-12-29T06:04:03.3163628Z",
+          "case": "OS_write_limit_and_SIGINT",
+          "reason": "POSIX-specific signals/resource limits",
+          "status": "not_applicable"
+        },
+        {
+          "timestamp": "2026-12-29T06:04:03.3172882Z",
+          "mode": "native",
+          "platform": "win32",
+          "python": "3.12.10",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "job_id": 162290386430,
+      "name": "native (ubuntu-latest, 3.14)",
+      "native_tests": [
+        "2026-12-29T06:03:54.3105979Z Ran 70 tests in 5.938s"
+      ],
+      "observations": [
+        {
+          "timestamp": "2026-12-29T06:03:54.4939525Z",
+          "bytes": 2801,
+          "case": "cross_platform_reference",
+          "platform": "linux",
+          "sha256": "f983323229962f77a815e54d0119534bd14a8c83e1d7b9a4cdb54a342ab3a5f0"
+        },
+        {
+          "timestamp": "2026-12-29T06:03:54.5679903Z",
+          "case": "hardlink_output_alias",
+          "exit": 2,
+          "inputs_unchanged": true
+        },
+        {
+          "timestamp": "2026-12-29T06:03:54.6422606Z",
+          "case": "output_open_failure",
+          "exit": 3,
+          "report_absent": true
+        },
+        {
+          "timestamp": "2026-12-29T06:03:54.7248577Z",
+          "case": "os_enforced_output_write_failure",
+          "enforced_file_limit": 64,
+          "exit": 3,
+          "partial_bytes": 64
+        },
+        {
+          "timestamp": "2026-12-29T06:03:54.8238108Z",
+          "case": "actual_SIGINT_in_scan",
+          "exit": 130,
+          "report_absent": true
+        },
+        {
+          "timestamp": "2026-12-29T06:03:54.8240323Z",
+          "mode": "native",
+          "platform": "linux",
+          "python": "3.14.11",
+          "result": "PASS"
+        }
+      ]
+    }
+  ]
+}
