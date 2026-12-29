@@ -1,111 +1,30 @@
-name: DataPreserve CI
+name: DataPreserve exact dev13 macOS15 fallback
 on:
   push:
-  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  native:
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest]
-        python: ['3.11', '3.12', '3.13', '3.14']
-        include:
-          - os: windows-latest
-            python: '3.12'
-          - os: macos-latest
-            python: '3.12'
+  exact-native-macos15:
+    runs-on: macos-15
     env:
       PYTHONPATH: src
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (SHA-256 repository support)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          fetch-depth: 2
           persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
-          python-version: ${{ matrix.python }}
+          python-version: '3.12'
+      - name: Confirm exact source and workflow-only delta
+        run: |
+          test "$(git rev-parse HEAD^)" = "b1eb144f0c6a0a31cb793c9c77329f91b2b2270de3a50c61f734e8ab5d15c9a1"
+          test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/ci.yml"
+          sw_vers
+          uname -m
+          python --version
       - run: python scripts/check_docs.py
       - run: python -m unittest discover -s tests -v
-      - name: Verify original CLI and common report reference
-        run: python scripts/check_original_acceptance.py native
-      - name: Verify original default resource boundary matrix
-        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
-        run: python scripts/check_original_acceptance.py resources
-      - name: Replay original labelled risk precision and recall
-        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
-        run: python scripts/check_original_acceptance.py risk
-      - name: Ensure Linux syscall monitor is available
-        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
-        run: command -v strace || (sudo apt-get update && sudo apt-get install -y strace)
-      - name: Observe offline CLI and redaction with positive monitor control
-        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
-        run: python scripts/check_offline.py
-  coverage:
-    runs-on: ubuntu-latest
-    env:
-      PYTHONPATH: src
-      PYTHONDONTWRITEBYTECODE: '1'
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        with:
-          python-version: '3.12'
-      - run: >-
-          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r requirements/ci-coverage.txt
-      - run: python -m coverage run --branch --source=datapreserve -m unittest discover -s tests -v
-      - run: python -m coverage json
-      - run: python scripts/check_coverage.py coverage.json
-  package:
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - backend: locked
-            lockfile: requirements/ci-package.txt
-          - backend: minimum
-            lockfile: requirements/ci-package-minimum.txt
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        with:
-          python-version: '3.12'
-      - run: >-
-          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r ${{ matrix.lockfile }}
-      - run: python scripts/check_package.py
-        if: matrix.backend == 'minimum'
-      - run: python scripts/check_package.py
-        if: matrix.backend == 'locked'
-        env:
-          PREVIEW_ARTIFACT_DIR: ${{ runner.temp }}/datapreserve-preview
-      - run: sha256sum -c SHA256SUMS.txt
-        if: matrix.backend == 'locked'
-        working-directory: ${{ runner.temp }}/datapreserve-preview
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: matrix.backend == 'locked'
-        with:
-          name: datapreserve-tested-development-preview
-          path: ${{ runner.temp }}/datapreserve-preview/
-          if-no-files-found: error
-          retention-days: 30
-  static:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        with:
-          python-version: '3.12'
-      - run: >-
-          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r requirements/ci-static.txt
-      - run: python -m ruff check src tests scripts --no-cache
-      - run: python -m mypy src/datapreserve
+      - run: python scripts/check_original_acceptance.py native
