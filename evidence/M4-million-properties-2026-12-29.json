@@ -1,0 +1,32 @@
+{
+  "source_revision": "fe03849608a315f1dd689d92edcf6b792a54d3e9b012a02420f41023d6331b2c",
+  "python": "3.12.16",
+  "seed": 20261229,
+  "total_cases": 1000000,
+  "failures": 0,
+  "cases": {
+    "numeric_pairs": 700000,
+    "risk_cells": 200000,
+    "valid_csv_tables": 60000,
+    "malformed_csv_tables": 20000,
+    "keyed_comparisons": 20000
+  },
+  "elapsed_seconds": 300.66,
+  "case_stream_sha256": "5fa86632abfca08a9374e426f949e318f4090f74a301709d7e8b543a482e214d",
+  "harness_sha256": "4ea6e6319b15e7cdda0fd04c2384d4d167c669f647a296ef5a471b5b3ada3e8a",
+  "execution": "CPython in a read-only Linux cloud environment: all 15 runtime Python blobs fetched at exact source revision, independently verified against Git SHA-256 object IDs, and imported directly from their contents without filesystem changes.",
+  "reproduce": "PYTHONPATH=src python scripts/simulate_properties.py --source-revision fe03849608a315f1dd689d92edcf6b792a54d3e9b012a02420f41023d6331b2c",
+  "progress_seconds": {
+    "numeric_pairs": 129.568,
+    "risk_cells": 137.796,
+    "valid_csv_tables": 269.769,
+    "malformed_csv_tables": 271.203,
+    "keyed_comparisons": 300.657
+  },
+  "limitations": [
+    "Generated case count, not a count of complete CLI executions or distinct users; individual case assertions may repeat input classes.",
+    "Snapshot parser and table-level scan/compare exercised; file-system I/O and complete CLI not exercised by this run; previous exact source main CI covers those paths.",
+    "No real spreadsheets, production data, native human usability review, adoption or release certification.",
+    "No source runtime changes required by this bounded simulation."
+  ]
+}
