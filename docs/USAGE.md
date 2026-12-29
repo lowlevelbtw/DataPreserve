@@ -39,6 +39,27 @@ before offline source builds. If unavailable, use the already-built wheel.
 The example fixture files are in the source distribution, not the runtime
 wheel.
 
+### Uninstall
+
+For the optional wheel installed in your activated virtual environment, run
+`python -m pip uninstall datapreserve`. This removes the installed package,
+not your data, original CSVs or reports. A source-only checkout needs no
+uninstall operation; removing or clearing the session's PYTHONPATH setting ends
+source access. Do not delete your own CSVs or reports when removing a checkout.
+
+### Compatibility and versioning
+
+This preview targets Python 3.11–3.14 (Linux matrix for all four; Windows and
+macOS with Python 3.12). The CSV interpretation, contract version 1, JSON
+report version 1 and exit status semantics are documented here and in the
+historical specification. Development preview versions are not a stable API:
+pin exact versions when relying on results, check the changelog before an
+upgrade, and re-run a synthetic control fixture. Unsupported versions,
+unreviewed operating systems, network filesystems and spreadsheet applications
+are not certified. Future changes to parsing, schema or report semantics require
+a documented compatibility decision and regression tests; no fixed support
+lifetime is promised.
+
 ## Textual risk and difference hints
 
 Dev10 adds full slash/hyphen date-like spellings, such as `03/04/2025`,

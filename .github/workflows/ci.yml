@@ -30,6 +30,14 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python scripts/check_docs.py
       - run: python -m unittest discover -s tests -v
+      - name: Verify original CLI and common report reference
+        run: python scripts/check_original_acceptance.py native
+      - name: Verify original default resource boundary matrix
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: python scripts/check_original_acceptance.py resources
+      - name: Replay original labelled risk precision and recall
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: python scripts/check_original_acceptance.py risk
       - name: Ensure Linux syscall monitor is available
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: command -v strace || (sudo apt-get update && sudo apt-get install -y strace)
