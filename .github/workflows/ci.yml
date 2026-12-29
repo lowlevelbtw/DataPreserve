@@ -1,6 +1,8 @@
 name: DataPreserve CI
 on:
   push:
+    branches-ignore:
+      - evidence/02536166-macos15-synthetic
   pull_request:
   workflow_dispatch:
 permissions:

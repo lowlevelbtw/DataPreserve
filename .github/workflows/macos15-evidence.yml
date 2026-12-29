@@ -1,0 +1,42 @@
+name: Exact million-property candidate supplemental macOS 15 native validation
+on:
+  push:
+    branches:
+      - evidence/02536166-macos15-synthetic
+permissions:
+  contents: read
+jobs:
+  native-macos15:
+    runs-on: macos-15
+    timeout-minutes: 15
+    env:
+      BASE: 02536166234ed8db0d6b82f1f7127d36d2c84f349d497929220b4e0ed9647582
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify exact main source and native operating system
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "$BASE"
+          git diff --exit-code "$BASE" HEAD -- . ':(exclude).github/workflows/ci.yml' ':(exclude).github/workflows/macos15-evidence.yml'
+          printf 'Runtime source base: %s\n' "$BASE"
+          sw_vers
+          uname -m
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python --version
+      - run: python -c 'import platform; print(platform.platform(), platform.machine())'
+      - run: python scripts/check_docs.py
+      - run: python -m unittest discover -s tests -v
+      - name: Reproduce seeded synthetic property smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/simulate_properties.py --scale 1 --source-revision "$BASE" | tee "$RUNNER_TEMP/simulation.jsonl"
+          python -c 'import json,sys; result=json.loads(open(sys.argv[1]).read().splitlines()[-1]); assert result["total_cases"] == 10000 and result["failures"] == 0 and result["case_stream_sha256"] == "430d7d643ac7250fb39a4610cefb944a202757988b1d38270b879a934734b81d"' "$RUNNER_TEMP/simulation.jsonl"
