@@ -38,6 +38,12 @@ jobs:
       - name: Replay original labelled risk precision and recall
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: python scripts/check_original_acceptance.py risk
+      - name: Replay four varied seed harness smoke checks
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          for seed in 20261230 20261231 20270101 20270102; do
+            python scripts/simulate_properties_multiseed.py --scale 1 --seed "$seed" --source-revision "$GITHUB_SHA" || exit 1
+          done
       - name: Ensure Linux syscall monitor is available
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: command -v strace || (sudo apt-get update && sudo apt-get install -y strace)

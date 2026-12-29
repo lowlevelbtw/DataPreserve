@@ -105,6 +105,38 @@ is used. The dev12 stored report reference remains byte-identical; the
 dev13 check substitutes exactly the tool_version field before comparison,
 then checks native output against that expected byte stream.
 
+## Dev13 hosted verification and additional four-million case replay
+
+The dev13 source candidate `b1eb144f0c6a0a31cb793c9c77329f91b2b2270de3a50c61f734e8ab5d15c9a1`
+passed nine standard jobs in [run 52461935027](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52461935027)
+while its macos-latest runner was still queued. The independent
+[macOS 15 fallback](https://github.com/lowlevelbtw/DataPreserve/actions/runs/52462293993)
+(job 162293833564) asserted the exact source parent and only a workflow-file
+delta, then ran the complete native and closure suites on actual macOS 15.8.3
+arm64 build 24H241, Python 3.12.10. All 71 native tests passed on Linux and
+macOS and Windows passed 70 plus the documented POSIX-only ctime skip.
+Coverage passed 92.56% statements / 88.82% branches. All measured platforms
+matched the updated 2,801-byte report digest
+`6e74acc928e30779417773b83e7753e3df248dc47445cab1ee68d82ea44c539c`.
+All tested closed stdout consumers exited 3 without raw exception, including
+Windows. Both package build environments passed clean source-archive rebuilds
+and offline CLI/API and uninstall checks. See [actual observed job log
+records](../evidence/M4-dev13-native-closure-2026-12-29.json); no success is
+attributed to the queued standard macOS job itself.
+
+An independent exact-source replay additionally executed four million
+synthetic property cases with four varied seeds, one million per seed:
+20261230, 20261231, 20270101 and 20270102. Zero mismatches; each stream had a
+different SHA-256. The [raw per-seed reports](../evidence/M4-multiseed-4m-2026-12-29.json)
+preserve cumulative measured timing and exact source identity. The original
+one-million script and evidence remain unchanged; the new
+`scripts/simulate_properties_multiseed.py` adds configurable seed only.
+Reproduce each from exact source with `PYTHONPATH=src PYTHONHASHSEED=123 python
+scripts/simulate_properties_multiseed.py --scale 100 --seed <seed> --source-revision
+b1eb144f0c6a0a31cb793c9c77329f91b2b2270de3a50c61f734e8ab5d15c9a1`. Standard Linux CI runs a 1%-scale
+smoke per seed; the full observed four-million count is separately recorded,
+not inferred from the smoke. No human or real spreadsheet gate is claimed.
+
 ## Outstanding gates and scope
 
 Human demand/usability evidence remains missing: interview at least five

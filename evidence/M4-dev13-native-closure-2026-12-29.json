@@ -1,0 +1,781 @@
+{
+  "source_candidate": "b1eb144f0c6a0a31cb793c9c77329f91b2b2270de3a50c61f734e8ab5d15c9a1",
+  "standard_run": 52461935027,
+  "standard_jobs_at_observation": [
+    {
+      "id": 162292673756,
+      "name": "coverage",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162292674062,
+      "name": "native (ubuntu-latest, 3.11)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162292674063,
+      "name": "package (locked, requirements/ci-package.txt)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162292674104,
+      "name": "package (minimum, requirements/ci-package-minimum.txt)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162292674156,
+      "name": "native (windows-latest, 3.12)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162292674184,
+      "name": "native (ubuntu-latest, 3.14)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162292674247,
+      "name": "native (macos-latest, 3.12)",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 162292674294,
+      "name": "native (ubuntu-latest, 3.13)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162292674315,
+      "name": "static",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162292674350,
+      "name": "native (ubuntu-latest, 3.12)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "source": "Actual hosted standard and fallback job logs; JSON records parsed with timestamps; selected other lines copied; no inferred success for queued jobs.",
+  "standard_observations": [
+    {
+      "job_id": 162292673756,
+      "name": "coverage",
+      "observations": [],
+      "selected_log_lines": [
+        "2026-12-29T06:09:25.2300093Z test_closed_stdout_consumer_returns_documented_operational_exit (unit.test_m4_workflow.TestM4Workflow.test_closed_stdout_consumer_returns_documented_operational_exit) ... ok",
+        "2026-12-29T06:09:26.5910272Z Ran 71 tests in 21.980s",
+        "2026-12-29T06:09:26.9912424Z statement: 1145/1237 (92.56%), required 90%",
+        "2026-12-29T06:09:26.9913021Z branch: 405/456 (88.82%), required 85%"
+      ]
+    },
+    {
+      "job_id": 162292674062,
+      "name": "native (ubuntu-latest, 3.11)",
+      "observations": [
+        {
+          "timestamp": "2026-12-29T06:09:08.9809630Z",
+          "bytes": 2801,
+          "case": "cross_platform_reference",
+          "platform": "linux",
+          "sha256": "6e74acc928e30779417773b83e7753e3df248dc47445cab1ee68d82ea44c539c"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:09.0534348Z",
+          "case": "hardlink_output_alias",
+          "exit": 2,
+          "inputs_unchanged": true
+        },
+        {
+          "timestamp": "2026-12-29T06:09:09.1245021Z",
+          "case": "output_open_failure",
+          "exit": 3,
+          "report_absent": true
+        },
+        {
+          "timestamp": "2026-12-29T06:09:09.1970109Z",
+          "case": "closed_stdout_consumer",
+          "exit": 3,
+          "raw_exception_absent": true
+        },
+        {
+          "timestamp": "2026-12-29T06:09:09.2745891Z",
+          "case": "os_enforced_output_write_failure",
+          "enforced_file_limit": 64,
+          "exit": 3,
+          "partial_bytes": 64
+        },
+        {
+          "timestamp": "2026-12-29T06:09:09.3704672Z",
+          "case": "actual_SIGINT_in_scan",
+          "exit": 130,
+          "report_absent": true
+        },
+        {
+          "timestamp": "2026-12-29T06:09:09.3706330Z",
+          "mode": "native",
+          "platform": "linux",
+          "python": "3.11.18",
+          "result": "PASS"
+        }
+      ],
+      "selected_log_lines": [
+        "2026-12-29T06:09:07.7284963Z test_closed_stdout_consumer_returns_documented_operational_exit (unit.test_m4_workflow.TestM4Workflow.test_closed_stdout_consumer_returns_documented_operational_exit) ... ok",
+        "2026-12-29T06:09:08.8028152Z Ran 71 tests in 6.443s"
+      ]
+    },
+    {
+      "job_id": 162292674063,
+      "name": "package (locked, requirements/ci-package.txt)",
+      "observations": [],
+      "selected_log_lines": [
+        "2026-12-29T06:09:08.9163687Z Installed public API scan/compare PASS",
+        "2026-12-29T06:09:11.9517626Z Installed public API scan/compare PASS",
+        "2026-12-29T06:09:13.0007865Z Original wheel and clean sdist rebuild: identical archive entry payloads (21 entries)",
+        "2026-12-29T06:09:13.0008462Z Clean source archive rebuild and offline consumer CLI/API PASS",
+        "2026-12-29T06:09:13.0008984Z Both clean consumer installations uninstalled; synthetic input bytes unchanged",
+        "2026-12-29T06:09:13.0009723Z datapreserve-0.1.0.dev13-py3-none-any.whl SHA-256 5efb652f44a059faeb00df2f683740a23ba8a802e4242457d3a3b6b5a507a2d5",
+        "2026-12-29T06:09:13.0010478Z datapreserve-0.1.0.dev13.tar.gz SHA-256 b20896c9f82997d8056955278cb0b0d17d8d2938573d7b370dd494db5ab2ffc0"
+      ]
+    },
+    {
+      "job_id": 162292674104,
+      "name": "package (minimum, requirements/ci-package-minimum.txt)",
+      "observations": [],
+      "selected_log_lines": [
+        "2026-12-29T06:09:23.9538894Z Installed public API scan/compare PASS",
+        "2026-12-29T06:09:26.8976836Z Installed public API scan/compare PASS",
+        "2026-12-29T06:09:28.5825948Z Original wheel and clean sdist rebuild: identical archive entry payloads (21 entries)",
+        "2026-12-29T06:09:28.5826786Z Clean source archive rebuild and offline consumer CLI/API PASS",
+        "2026-12-29T06:09:28.5827476Z Both clean consumer installations uninstalled; synthetic input bytes unchanged",
+        "2026-12-29T06:09:28.5828082Z datapreserve-0.1.0.dev13-py3-none-any.whl SHA-256 7b2b90e54c311a777e91240b6e1d273a97a94af8316b4039d816baaf52aeec7f",
+        "2026-12-29T06:09:28.5828671Z datapreserve-0.1.0.dev13.tar.gz SHA-256 96f92950f6316b3bc8bdfc7d6fca4e5ecd836455d4dff4017db5426c13a94cce"
+      ]
+    },
+    {
+      "job_id": 162292674156,
+      "name": "native (windows-latest, 3.12)",
+      "observations": [
+        {
+          "timestamp": "2026-12-29T06:09:19.4463059Z",
+          "bytes": 2801,
+          "case": "cross_platform_reference",
+          "platform": "win32",
+          "sha256": "6e74acc928e30779417773b83e7753e3df248dc47445cab1ee68d82ea44c539c"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:19.5512647Z",
+          "case": "hardlink_output_alias",
+          "exit": 2,
+          "inputs_unchanged": true
+        },
+        {
+          "timestamp": "2026-12-29T06:09:19.6552940Z",
+          "case": "output_open_failure",
+          "exit": 3,
+          "report_absent": true
+        },
+        {
+          "timestamp": "2026-12-29T06:09:19.7597636Z",
+          "case": "closed_stdout_consumer",
+          "exit": 3,
+          "raw_exception_absent": true
+        },
+        {
+          "timestamp": "2026-12-29T06:09:19.7598471Z",
+          "case": "OS_write_limit_and_SIGINT",
+          "reason": "POSIX-specific signals/resource limits",
+          "status": "not_applicable"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:19.7608272Z",
+          "mode": "native",
+          "platform": "win32",
+          "python": "3.12.10",
+          "result": "PASS"
+        }
+      ],
+      "selected_log_lines": [
+        "2026-12-29T06:09:17.3886773Z test_closed_stdout_consumer_returns_documented_operational_exit (unit.test_m4_workflow.TestM4Workflow.test_closed_stdout_consumer_returns_documented_operational_exit) ... ok\r",
+        "2026-12-29T06:09:18.8538310Z Ran 71 tests in 7.989s\r",
+        "2026-12-29T06:09:18.8538482Z OK (skipped=1)\r"
+      ]
+    },
+    {
+      "job_id": 162292674184,
+      "name": "native (ubuntu-latest, 3.14)",
+      "observations": [
+        {
+          "timestamp": "2026-12-29T06:09:08.6977983Z",
+          "bytes": 2801,
+          "case": "cross_platform_reference",
+          "platform": "linux",
+          "sha256": "6e74acc928e30779417773b83e7753e3df248dc47445cab1ee68d82ea44c539c"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:08.7796107Z",
+          "case": "hardlink_output_alias",
+          "exit": 2,
+          "inputs_unchanged": true
+        },
+        {
+          "timestamp": "2026-12-29T06:09:08.8630717Z",
+          "case": "output_open_failure",
+          "exit": 3,
+          "report_absent": true
+        },
+        {
+          "timestamp": "2026-12-29T06:09:08.9432340Z",
+          "case": "closed_stdout_consumer",
+          "exit": 3,
+          "raw_exception_absent": true
+        },
+        {
+          "timestamp": "2026-12-29T06:09:09.0343445Z",
+          "case": "os_enforced_output_write_failure",
+          "enforced_file_limit": 64,
+          "exit": 3,
+          "partial_bytes": 64
+        },
+        {
+          "timestamp": "2026-12-29T06:09:09.1395115Z",
+          "case": "actual_SIGINT_in_scan",
+          "exit": 130,
+          "report_absent": true
+        },
+        {
+          "timestamp": "2026-12-29T06:09:09.1396844Z",
+          "mode": "native",
+          "platform": "linux",
+          "python": "3.14.11",
+          "result": "PASS"
+        }
+      ],
+      "selected_log_lines": [
+        "2026-12-29T06:09:07.3131241Z test_closed_stdout_consumer_returns_documented_operational_exit (unit.test_m4_workflow.TestM4Workflow.test_closed_stdout_consumer_returns_documented_operational_exit) ... ok",
+        "2026-12-29T06:09:08.5007863Z Ran 71 tests in 6.464s"
+      ]
+    },
+    {
+      "job_id": 162292674294,
+      "name": "native (ubuntu-latest, 3.13)",
+      "observations": [
+        {
+          "timestamp": "2026-12-29T06:09:12.8212677Z",
+          "bytes": 2801,
+          "case": "cross_platform_reference",
+          "platform": "linux",
+          "sha256": "6e74acc928e30779417773b83e7753e3df248dc47445cab1ee68d82ea44c539c"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:12.9012219Z",
+          "case": "hardlink_output_alias",
+          "exit": 2,
+          "inputs_unchanged": true
+        },
+        {
+          "timestamp": "2026-12-29T06:09:12.9820117Z",
+          "case": "output_open_failure",
+          "exit": 3,
+          "report_absent": true
+        },
+        {
+          "timestamp": "2026-12-29T06:09:13.0626657Z",
+          "case": "closed_stdout_consumer",
+          "exit": 3,
+          "raw_exception_absent": true
+        },
+        {
+          "timestamp": "2026-12-29T06:09:13.1471899Z",
+          "case": "os_enforced_output_write_failure",
+          "enforced_file_limit": 64,
+          "exit": 3,
+          "partial_bytes": 64
+        },
+        {
+          "timestamp": "2026-12-29T06:09:13.2563520Z",
+          "case": "actual_SIGINT_in_scan",
+          "exit": 130,
+          "report_absent": true
+        },
+        {
+          "timestamp": "2026-12-29T06:09:13.2565703Z",
+          "mode": "native",
+          "platform": "linux",
+          "python": "3.13.18",
+          "result": "PASS"
+        }
+      ],
+      "selected_log_lines": [
+        "2026-12-29T06:09:11.4648538Z test_closed_stdout_consumer_returns_documented_operational_exit (unit.test_m4_workflow.TestM4Workflow.test_closed_stdout_consumer_returns_documented_operational_exit) ... ok",
+        "2026-12-29T06:09:12.6341783Z Ran 71 tests in 6.423s"
+      ]
+    },
+    {
+      "job_id": 162292674315,
+      "name": "static",
+      "observations": [],
+      "selected_log_lines": []
+    },
+    {
+      "job_id": 162292674350,
+      "name": "native (ubuntu-latest, 3.12)",
+      "observations": [
+        {
+          "timestamp": "2026-12-29T06:09:24.8509467Z",
+          "bytes": 2801,
+          "case": "cross_platform_reference",
+          "platform": "linux",
+          "sha256": "6e74acc928e30779417773b83e7753e3df248dc47445cab1ee68d82ea44c539c"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:24.9169351Z",
+          "case": "hardlink_output_alias",
+          "exit": 2,
+          "inputs_unchanged": true
+        },
+        {
+          "timestamp": "2026-12-29T06:09:24.9826970Z",
+          "case": "output_open_failure",
+          "exit": 3,
+          "report_absent": true
+        },
+        {
+          "timestamp": "2026-12-29T06:09:25.0499106Z",
+          "case": "closed_stdout_consumer",
+          "exit": 3,
+          "raw_exception_absent": true
+        },
+        {
+          "timestamp": "2026-12-29T06:09:25.1179774Z",
+          "case": "os_enforced_output_write_failure",
+          "enforced_file_limit": 64,
+          "exit": 3,
+          "partial_bytes": 64
+        },
+        {
+          "timestamp": "2026-12-29T06:09:25.2512217Z",
+          "case": "actual_SIGINT_in_scan",
+          "exit": 130,
+          "report_absent": true
+        },
+        {
+          "timestamp": "2026-12-29T06:09:25.2514101Z",
+          "mode": "native",
+          "platform": "linux",
+          "python": "3.12.16",
+          "result": "PASS"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:28.1535993Z",
+          "bytes": 16777215,
+          "case": "file_bytes_below",
+          "elapsed_seconds": 2.765,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "05e2589264867c93e1204da44067a33f841a5b72ef68de1833e7d90171f2aeba"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:28.5754577Z",
+          "bytes": 200000,
+          "case": "rows_below",
+          "elapsed_seconds": 0.42,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "f89d03dc18a85454d1afd5d85a226e74f563eea5014c3514e44e0d0468720818"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:28.6426504Z",
+          "bytes": 1165,
+          "case": "columns_below",
+          "elapsed_seconds": 0.067,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "14cf5bdd4a635086fcb5f2a3e0a8835a3c3a6e5189f9facb02700040da1c5582"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:28.7197215Z",
+          "bytes": 65538,
+          "case": "field_chars_below",
+          "elapsed_seconds": 0.077,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "7201e4c22586d90114535ab0a25a47b6f99d67530cc132c44478d598be77cbab"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:28.9579883Z",
+          "bytes": 1048634,
+          "case": "record_chars_below",
+          "elapsed_seconds": 0.235,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "ffdac5dca6658c8973bb80aad7b4971a1fe4060193f4872abdb79bcf4072492c"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:30.3411357Z",
+          "bytes": 2000054,
+          "case": "cells_below",
+          "elapsed_seconds": 1.378,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "687d0fb74964d5c31799a1c23b16c514d496e8b96703c0bc21aef4ca7fd9564b"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:30.4107563Z",
+          "bytes": 4,
+          "case": "contract_bytes_below",
+          "elapsed_seconds": 0.069,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "2ec165e7b2889ab156f528bbc870e6be60850fe763969662f4693529e9fa6a71"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:30.4775793Z",
+          "bytes": 4,
+          "case": "contract_depth_below",
+          "elapsed_seconds": 0.066,
+          "exit": 2,
+          "expected_finding": "unknown_contract_key",
+          "input_sha256": "2ec165e7b2889ab156f528bbc870e6be60850fe763969662f4693529e9fa6a71"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:30.4776637Z",
+          "accepted": true,
+          "case": "numeric_chars_below",
+          "chars": 127
+        },
+        {
+          "timestamp": "2026-12-29T06:09:30.5653271Z",
+          "bytes": 3998,
+          "case": "detail_findings_below",
+          "elapsed_seconds": 0.085,
+          "exit": 1,
+          "expected_finding": "SCAN_LEADING_ZERO",
+          "input_sha256": "eccb9209e46813ca8580febc293f46d579afedb9455925c44bf15167b9e97d3f"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:33.3826726Z",
+          "bytes": 16777216,
+          "case": "file_bytes_at",
+          "elapsed_seconds": 2.777,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "080ef636e659a6cfbaf4422e13742727c0da0777567ab09c2eece2e9bf9837fc"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:33.8081569Z",
+          "bytes": 200002,
+          "case": "rows_at",
+          "elapsed_seconds": 0.423,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "44f0c3db63ac1569a9e207257ee97f95fd0f5f67bfd6340f44641570cfa5d287"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:33.8757234Z",
+          "bytes": 1170,
+          "case": "columns_at",
+          "elapsed_seconds": 0.067,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "f28e71c0000394cdfd5b797c45880d25cddb803db12bb5846f1540c830f7d5cf"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:33.9530737Z",
+          "bytes": 65539,
+          "case": "field_chars_at",
+          "elapsed_seconds": 0.077,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "38db1e921fe5199a7c177eb713d5fca542e3906abc2522e9a88b2f40456126a7"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:34.1917266Z",
+          "bytes": 1048635,
+          "case": "record_chars_at",
+          "elapsed_seconds": 0.235,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "a7e2960382e2ad1b5d53d85147d5f3b9480ededc1d43514b26cf3796f4721d69"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:35.4949215Z",
+          "bytes": 2000640,
+          "case": "cells_at",
+          "elapsed_seconds": 1.298,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "59f65feb65e728e21a4e7131d513c2f45c0dac6b2d2fb24766cb96c8c048d2d3"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:35.5643440Z",
+          "bytes": 4,
+          "case": "contract_bytes_at",
+          "elapsed_seconds": 0.069,
+          "exit": 0,
+          "expected_finding": null,
+          "input_sha256": "2ec165e7b2889ab156f528bbc870e6be60850fe763969662f4693529e9fa6a71"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:35.6307158Z",
+          "bytes": 4,
+          "case": "contract_depth_at",
+          "elapsed_seconds": 0.066,
+          "exit": 2,
+          "expected_finding": "unknown_contract_key",
+          "input_sha256": "2ec165e7b2889ab156f528bbc870e6be60850fe763969662f4693529e9fa6a71"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:35.6308220Z",
+          "accepted": true,
+          "case": "numeric_chars_at",
+          "chars": 128
+        },
+        {
+          "timestamp": "2026-12-29T06:09:35.7177901Z",
+          "bytes": 4002,
+          "case": "detail_findings_at",
+          "elapsed_seconds": 0.085,
+          "exit": 1,
+          "expected_finding": "SCAN_LEADING_ZERO",
+          "input_sha256": "1d8120d79015591d3189ccf85ee7d97e093c0601278b501f15ed56b1b03011c4"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:35.8258860Z",
+          "bytes": 16777217,
+          "case": "file_bytes_above",
+          "elapsed_seconds": 0.068,
+          "exit": 2,
+          "expected_finding": "file_byte_limit_exceeded",
+          "input_sha256": "9dee202913ee0a118c212c83dfce3c21a90e5563c210779392d6133ed68b5a4a"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:36.0018596Z",
+          "bytes": 200004,
+          "case": "rows_above",
+          "elapsed_seconds": 0.173,
+          "exit": 2,
+          "expected_finding": "record_limit_exceeded",
+          "input_sha256": "0a533bd86c941191129e4e51fa837c823335aa4c958eb48fd9e279d605cdcada"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:36.0683609Z",
+          "bytes": 1175,
+          "case": "columns_above",
+          "elapsed_seconds": 0.066,
+          "exit": 2,
+          "expected_finding": "column_limit_exceeded",
+          "input_sha256": "76e4e8f16e49866fc7309e64c4edf418f76dd9a6b1d3a4dafc874e37debe423c"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:36.1439986Z",
+          "bytes": 65540,
+          "case": "field_chars_above",
+          "elapsed_seconds": 0.075,
+          "exit": 2,
+          "expected_finding": "field_length_limit_exceeded",
+          "input_sha256": "d52688894883a32135d58382cefc63fe6309665e14fa208afb667ee9e0968d96"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:36.3728500Z",
+          "bytes": 1048636,
+          "case": "record_chars_above",
+          "elapsed_seconds": 0.226,
+          "exit": 2,
+          "expected_finding": "record_length_limit_exceeded",
+          "input_sha256": "beee2e3d0bb8f8d430f794e12910d9aebff9e9839e3c2fd5ae53754e287427a3"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:36.7048777Z",
+          "bytes": 2000195,
+          "case": "cells_above",
+          "elapsed_seconds": 0.327,
+          "exit": 2,
+          "expected_finding": "cell_limit_exceeded",
+          "input_sha256": "93a1fb55883957321da30a60d9d5ecf66b166aaa65d01bddda241742beea2099"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:36.7714872Z",
+          "bytes": 4,
+          "case": "contract_bytes_above",
+          "elapsed_seconds": 0.066,
+          "exit": 2,
+          "expected_finding": "file_byte_limit_exceeded",
+          "input_sha256": "2ec165e7b2889ab156f528bbc870e6be60850fe763969662f4693529e9fa6a71"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:36.8375722Z",
+          "bytes": 4,
+          "case": "contract_depth_above",
+          "elapsed_seconds": 0.066,
+          "exit": 2,
+          "expected_finding": "contract_depth_limit_exceeded",
+          "input_sha256": "2ec165e7b2889ab156f528bbc870e6be60850fe763969662f4693529e9fa6a71"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:36.8377106Z",
+          "accepted": false,
+          "case": "numeric_chars_above",
+          "chars": 129
+        },
+        {
+          "timestamp": "2026-12-29T06:09:36.9248805Z",
+          "bytes": 4006,
+          "case": "detail_findings_above",
+          "elapsed_seconds": 0.085,
+          "exit": 1,
+          "expected_finding": "SCAN_LEADING_ZERO",
+          "input_sha256": "cf51bbc5fe557187bcf9696433f2ea92d79ce9c8387773c7a0d988b78c8b19a1"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:37.1151167Z",
+          "bytes": 3145758,
+          "case": "malformed_quote_multi_mib",
+          "elapsed_seconds": 0.18,
+          "exit": 2,
+          "expected_finding": "field_length_limit_exceeded",
+          "input_sha256": "04d69e615da032a4deb05b89f886763c9f9c1e5ae8e9a6d7428de9022edc5318"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:37.2949623Z",
+          "bytes": 3145730,
+          "case": "malformed_newline_multi_mib",
+          "elapsed_seconds": 0.174,
+          "exit": 2,
+          "expected_finding": "blank_line",
+          "input_sha256": "d8851d46ac27376556d11f9aa4e8a3695781f56650ae234d01f12fe55fde602b"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:37.4720758Z",
+          "bytes": 3145730,
+          "case": "malformed_delimiter_multi_mib",
+          "elapsed_seconds": 0.171,
+          "exit": 2,
+          "expected_finding": "column_limit_exceeded",
+          "input_sha256": "3f1c02720a55369be561b9de5b79e6c67b1810aff5f40f27c6dbbb580cba6189"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:37.4721718Z",
+          "numeric_boundary_cases": 3,
+          "resource_cli_cases": 30,
+          "result": "PASS"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:37.4724201Z",
+          "mode": "resources",
+          "platform": "linux",
+          "python": "3.12.16",
+          "result": "PASS"
+        },
+        {
+          "timestamp": "2026-12-29T06:09:48.6736608Z",
+          "case": "labelled_risk_metrics",
+          "labelled_cases": 200000,
+          "metrics": {
+            "SCAN_CONTROL": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1,
+              "recall": 1,
+              "tn": 158251,
+              "tp": 41749
+            },
+            "SCAN_DATE_LIKE": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1,
+              "recall": 1,
+              "tn": 175155,
+              "tp": 24845
+            },
+            "SCAN_FORMULA": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1,
+              "recall": 1,
+              "tn": 175078,
+              "tp": 24922
+            },
+            "SCAN_LEADING_ZERO": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1,
+              "recall": 1,
+              "tn": 175074,
+              "tp": 24926
+            },
+            "SCAN_LONG_NUMBER": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1,
+              "recall": 1,
+              "tn": 176838,
+              "tp": 23162
+            },
+            "SCAN_REPLACEMENT": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1,
+              "recall": 1,
+              "tn": 175150,
+              "tp": 24850
+            },
+            "SCAN_SCI_NOTATION": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1,
+              "recall": 1,
+              "tn": 175084,
+              "tp": 24916
+            }
+          },
+          "numeric_prefix_cases": 700000,
+          "scope": "Synthetic rule labels only; no actual spreadsheet or population estimate.",
+          "seed": 20261229
+        },
+        {
+          "timestamp": "2026-12-29T06:09:48.6739338Z",
+          "mode": "risk",
+          "platform": "linux",
+          "python": "3.12.16",
+          "result": "PASS"
+        }
+      ],
+      "selected_log_lines": [
+        "2026-12-29T06:09:23.7101385Z test_closed_stdout_consumer_returns_documented_operational_exit (unit.test_m4_workflow.TestM4Workflow.test_closed_stdout_consumer_returns_documented_operational_exit) ... ok",
+        "2026-12-29T06:09:24.6912658Z Ran 71 tests in 5.441s"
+      ]
+    }
+  ],
+  "fallback": {
+    "run_id": 52462293993,
+    "job_id": 162293833564,
+    "workflow_only_commit": "90224c6195270e1a91cf612acf5910ea285480eaf7a47888a1d38ce984654aa7",
+    "source_parent": "b1eb144f0c6a0a31cb793c9c77329f91b2b2270de3a50c61f734e8ab5d15c9a1",
+    "observed_log_lines": [
+      "2026-12-29T06:16:34.5793930Z ##[group]Run test \"$(git rev-parse HEAD^)\" = \"b1eb144f0c6a0a31cb793c9c77329f91b2b2270de3a50c61f734e8ab5d15c9a1\"",
+      "2026-12-29T06:16:34.5795910Z \u001b[36;1mtest \"$(git rev-parse HEAD^)\" = \"b1eb144f0c6a0a31cb793c9c77329f91b2b2270de3a50c61f734e8ab5d15c9a1\"\u001b[0m",
+      "2026-12-29T06:16:34.5797540Z \u001b[36;1mtest \"$(git diff --name-only HEAD^ HEAD)\" = \".github/workflows/ci.yml\"\u001b[0m",
+      "2026-12-29T06:16:34.6447000Z ProductName:\t\tmacOS",
+      "2026-12-29T06:16:34.6450310Z ProductVersion:\t\t15.8.3",
+      "2026-12-29T06:16:34.6451090Z BuildVersion:\t\t24H241",
+      "2026-12-29T06:16:34.7557390Z Python 3.12.10",
+      "2026-12-29T06:16:40.9149960Z test_closed_stdout_consumer_returns_documented_operational_exit (unit.test_m4_workflow.TestM4Workflow.test_closed_stdout_consumer_returns_documented_operational_exit) ... ok",
+      "2026-12-29T06:16:42.4223630Z Ran 71 tests in 6.999s",
+      "2026-12-29T06:16:42.6637580Z {\"bytes\": 2801, \"case\": \"cross_platform_reference\", \"platform\": \"darwin\", \"sha256\": \"6e74acc928e30779417773b83e7753e3df248dc47445cab1ee68d82ea44c539c\"}",
+      "2026-12-29T06:16:42.7645410Z {\"case\": \"hardlink_output_alias\", \"exit\": 2, \"inputs_unchanged\": true}",
+      "2026-12-29T06:16:42.8508450Z {\"case\": \"output_open_failure\", \"exit\": 3, \"report_absent\": true}",
+      "2026-12-29T06:16:42.9412820Z {\"case\": \"closed_stdout_consumer\", \"exit\": 3, \"raw_exception_absent\": true}",
+      "2026-12-29T06:16:43.0398450Z {\"case\": \"os_enforced_output_write_failure\", \"enforced_file_limit\": 64, \"exit\": 3, \"partial_bytes\": 64}",
+      "2026-12-29T06:16:43.2173660Z {\"case\": \"actual_SIGINT_in_scan\", \"exit\": 130, \"report_absent\": true}",
+      "2026-12-29T06:16:43.2177920Z {\"mode\": \"native\", \"platform\": \"darwin\", \"python\": \"3.12.10\", \"result\": \"PASS\"}"
+    ]
+  }
+}

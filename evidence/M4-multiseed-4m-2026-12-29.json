@@ -1,0 +1,117 @@
+{
+  "source_revision": "b1eb144f0c6a0a31cb793c9c77329f91b2b2270de3a50c61f734e8ab5d15c9a1",
+  "python": "3.12.16",
+  "pythonhashseed": "123",
+  "execution": "Independent Linux CPython runs using exact 15 runtime source blobs fetched at the named SHA, verified Git SHA-256 object IDs before import. In-memory source import; no production data or network.",
+  "harness_path": "scripts/simulate_properties_multiseed.py",
+  "harness_sha256": "ed39e5908a3de76ff28c3d6385c4f4ca77d1b9247a7a868266f6dc42baa20ecf",
+  "total_cases": 4000000,
+  "failures": 0,
+  "cases": {
+    "numeric_pairs": 2800000,
+    "risk_cells": 800000,
+    "valid_csv_tables": 240000,
+    "malformed_csv_tables": 80000,
+    "keyed_comparisons": 80000
+  },
+  "runs": [
+    {
+      "progress_seconds": {
+        "numeric_pairs": 79.972,
+        "risk_cells": 99.851,
+        "valid_csv_tables": 215.957,
+        "malformed_csv_tables": 222.601,
+        "keyed_comparisons": 274.194
+      },
+      "case_stream_sha256": "1f57da77685c3a1afd06c308431b95547cec9cdecb5913cb555a651f63e42c26",
+      "cases": {
+        "keyed_comparisons": 20000,
+        "malformed_csv_tables": 20000,
+        "numeric_pairs": 700000,
+        "risk_cells": 200000,
+        "valid_csv_tables": 60000
+      },
+      "elapsed_seconds": 274.207,
+      "failures": 0,
+      "python": "3.12.16",
+      "seed": 20261230,
+      "source_revision": "b1eb144f0c6a0a31cb793c9c77329f91b2b2270de3a50c61f734e8ab5d15c9a1",
+      "total_cases": 1000000
+    },
+    {
+      "seed": 20261231,
+      "case_stream_sha256": "fbf416dccf61f3551dc21c81d370e8ff131e031a06be52e86724afbb97bb0b3d",
+      "elapsed_seconds": 290.593,
+      "progress_seconds": {
+        "numeric_pairs": 141.076,
+        "risk_cells": 152.955,
+        "valid_csv_tables": 182.025,
+        "malformed_csv_tables": 187.945,
+        "keyed_comparisons": 290.554
+      },
+      "cases": {
+        "keyed_comparisons": 20000,
+        "malformed_csv_tables": 20000,
+        "numeric_pairs": 700000,
+        "risk_cells": 200000,
+        "valid_csv_tables": 60000
+      },
+      "failures": 0,
+      "python": "3.12.16",
+      "source_revision": "b1eb144f0c6a0a31cb793c9c77329f91b2b2270de3a50c61f734e8ab5d15c9a1",
+      "total_cases": 1000000
+    },
+    {
+      "seed": 20270101,
+      "case_stream_sha256": "233397c3c5ed2337a6f822efb94385484679a9d79cf99c2ae49d48d3eaf43a33",
+      "elapsed_seconds": 258.676,
+      "progress_seconds": {
+        "numeric_pairs": 133.023,
+        "risk_cells": 141.789,
+        "valid_csv_tables": 172.518,
+        "malformed_csv_tables": 176.069,
+        "keyed_comparisons": 258.665
+      },
+      "cases": {
+        "keyed_comparisons": 20000,
+        "malformed_csv_tables": 20000,
+        "numeric_pairs": 700000,
+        "risk_cells": 200000,
+        "valid_csv_tables": 60000
+      },
+      "failures": 0,
+      "python": "3.12.16",
+      "source_revision": "b1eb144f0c6a0a31cb793c9c77329f91b2b2270de3a50c61f734e8ab5d15c9a1",
+      "total_cases": 1000000
+    },
+    {
+      "seed": 20270102,
+      "case_stream_sha256": "af2f9a28ac1b9ae87d1884ffba84f910358e36877bfa4299331e301a94da20ca",
+      "elapsed_seconds": 278.574,
+      "progress_seconds": {
+        "numeric_pairs": 142.522,
+        "risk_cells": 152.015,
+        "valid_csv_tables": 181.73,
+        "malformed_csv_tables": 185.836,
+        "keyed_comparisons": 278.552
+      },
+      "cases": {
+        "keyed_comparisons": 20000,
+        "malformed_csv_tables": 20000,
+        "numeric_pairs": 700000,
+        "risk_cells": 200000,
+        "valid_csv_tables": 60000
+      },
+      "failures": 0,
+      "python": "3.12.16",
+      "source_revision": "b1eb144f0c6a0a31cb793c9c77329f91b2b2270de3a50c61f734e8ab5d15c9a1",
+      "total_cases": 1000000
+    }
+  ],
+  "reproduce": "PYTHONPATH=src PYTHONHASHSEED=123 python scripts/simulate_properties_multiseed.py --scale 100 --seed <seed> --source-revision b1eb144f0c6a0a31cb793c9c77329f91b2b2270de3a50c61f734e8ab5d15c9a1",
+  "limitations": [
+    "Four distinct case-stream SHA-256 values; individual generated values may repeat.",
+    "Counts are generated property cases, not distinct users or complete CLI executions; no browser/spreadsheet/human observations.",
+    "Elapsed times include concurrent local workload; they are not the original controlled performance benchmark."
+  ]
+}
