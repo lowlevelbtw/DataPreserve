@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="236" viewBox="0 0 760 236" role="img" aria-label="Illustrative CSV comparison">
+<rect width="760" height="236" rx="6" fill="#f1f5f2"/><path d="M20 50H740M20 168H740" stroke="#bac7be" stroke-width="1"/>
+<g font-family="sans-serif" font-size="20" font-weight="bold" fill="#3d5648"><text x="32" y="35">ORIGINAL CSV</text><text x="421" y="35">EXPORTED CSV</text></g>
+<rect x="32" y="69" width="305" height="83" fill="#fff" stroke="#3c815a" stroke-width="2"/>
+<rect x="421" y="69" width="307" height="83" fill="#fff0ed" stroke="#ba4732" stroke-width="2"/>
+<g font-family="monospace" font-size="50" font-weight="bold"><text x="55" y="127" fill="#1b5538">001234</text><text x="450" y="127" fill="#9b3226">1234</text></g>
+<path d="M350 111h55m-12-10 12 10-12 10" stroke="#52685a" stroke-width="3" fill="none"/>
+<g font-family="sans-serif"><circle cx="41" cy="200" r="8" fill="#b73535"/><text x="60" y="208" font-weight="bold" font-size="24" fill="#343f38">Changed cell: leading zeros lost</text><text x="728" y="207" text-anchor="end" font-size="16" fill="#53685a">EXAMPLE</text></g></svg>

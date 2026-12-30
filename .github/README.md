@@ -1,34 +1,26 @@
-<p align="center">
-  <img src="../assets/wordmark.svg" alt="DataPreserve" width="350">
-</p>
+# DataPreserve
 
-<p align="center">Catch silent changes in CSV files before and after spreadsheet editing.</p>
+A CSV checker for data that travels through spreadsheets.
 
-<p align="center">
-  <a href="https://github.com/lowlevelbtw/DataPreserve/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/lowlevelbtw/DataPreserve/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-  <a href="../LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-466995"></a>
-</p>
+![Illustrative leading-zero loss: 001234 becomes 1234. The cell changed even though the import succeeded.](../assets/readme-compare.svg)
 
-<p align="center">
-  <a href="#try-it">Quick start</a> ·
-  <a href="#what-happened-in-a-real-spreadsheet-test">Spreadsheet test</a> ·
-  <a href="../docs/USAGE.md">Documentation</a>
-</p>
+Scan a CSV before editing it. Compare the original with the exported copy
+afterward. DataPreserve reports changed cell strings, records, columns and
+ordering without guessing which rows belong together.
 
-## Find what changed
+[Try the CLI](#try-it) · [Usage guide](../docs/USAGE.md) · [Spreadsheet evidence](#what-happened-in-a-real-spreadsheet-test)
 
-Compare the original CSV with a separate export. DataPreserve reports exact
-changes to cell strings, records, columns and order.
+<a id="find-what-changed"></a>
 
-| Before | After | Finding |
+### Small changes that matter
+
+| Before | After | What changed |
 | --- | --- | --- |
-| `001234` | `1234` | Leading zeros lost |
-| `1.2300` | `1.23` | Text changed; decimal equivalence can allow it |
-| `1E5` | `1.00E+05` | Exponent-shaped text changed |
+| `001234` | `1234` | Leading zeros |
+| `1.2300` | `1.23` | Text representation (optional decimal equivalence) |
+| `1E5` | `1.00E+05` | Exponent-shaped text |
 
-Scan a file for common risk patterns before import, then compare by explicit
-keys or row position. The examples above are illustrative, not a claim about
-every spreadsheet application.
+These examples illustrate the comparison rules; spreadsheet behavior varies.
 
 ## Try it
 
