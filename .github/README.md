@@ -1,14 +1,28 @@
-# DataPreserve
+<p align="center">
+  <img src="../assets/datapreserve-hero.webp" alt="Two stacks of archival data grids, with one changed cell highlighted" width="760">
+</p>
 
-A CSV checker for data that travels through spreadsheets.
+<h1 align="center">DataPreserve</h1>
 
-![Illustrative leading-zero loss: 001234 becomes 1234. The cell changed even though the import succeeded.](../assets/readme-compare.svg)
+<p align="center"><strong>Know what changed between your original CSV and its export.</strong></p>
 
-Scan a CSV before editing it. Compare the original with the exported copy
-afterward. DataPreserve reports changed cell strings, records, columns and
-ordering without guessing which rows belong together.
+<p align="center">
+  A local Python tool for detecting unintended changes in spreadsheet data.
+</p>
 
-[Try the CLI](#try-it) · [Usage guide](../docs/USAGE.md) · [Spreadsheet evidence](#what-happened-in-a-real-spreadsheet-test)
+<p align="center">
+  <a href="#try-it">Quick start</a> ·
+  <a href="../docs/USAGE.md">Usage guide</a> ·
+  <a href="#what-happened-in-a-real-spreadsheet-test">Spreadsheet evidence</a> ·
+  <a href="https://github.com/lowlevelbtw/DataPreserve/actions">CI</a>
+</p>
+
+---
+
+Spreadsheet imports can change identifiers, decimals and other text without
+making the difference obvious. Scan a CSV before editing it, then compare the
+original with the exported copy. DataPreserve reports changed cell strings,
+records, columns and ordering using explicit keys or row positions.
 
 <a id="find-what-changed"></a>
 

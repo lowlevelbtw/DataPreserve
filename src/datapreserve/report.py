@@ -102,7 +102,7 @@ def to_text(result: Result,*,show_values: bool=False) -> str:
                       f"Ordered decoded table equality: {_assessment(result.table_equal)}",f"Contract satisfied: {_assessment(result.contract_satisfied)}"])
         if result.match_mode=="position":
             lines.append("Positional matching pairs row numbers, not identities across edits.")
-        else:
+        elif result.match_mode=="key":
             lines.append("Key matching uses exact declared tuples; changed keys may appear as removals/additions.")
         lines.append("Compare does not run preflight risk rules; scan separately.")
     lines.extend(f"{k.replace('_',' ')}: {v}" for k,v in result.counts.items())

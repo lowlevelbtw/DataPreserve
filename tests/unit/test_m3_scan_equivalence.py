@@ -27,3 +27,6 @@ class TestControlCategoryEquivalence(unittest.TestCase):
         self.assertIn("Byte equality: not assessed", report)
         self.assertIn("Ordered decoded table equality: not assessed", report)
         self.assertIn("Contract satisfied: not assessed", report)
+        self.assertIn("Matching mode: undetermined", report)
+        self.assertNotIn("Key matching uses", report)
+        self.assertNotIn("Positional matching pairs", report)

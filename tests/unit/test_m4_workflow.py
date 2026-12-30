@@ -41,6 +41,24 @@ class TestM4Workflow(unittest.TestCase):
         for option in (b"Original CSV", b"Independently exported", b"Local JSON preservation contract"):
             self.assertIn(option, self.cli("compare", "--help").stdout)
 
+    def test_invalid_contract_does_not_describe_unselected_match_mode(self):
+        sample = self.write("sample.csv", b"id,value\na,x\n")
+        missing = self.root / "missing-contract.json"
+        for args, expected, unexpected in (
+            (("--match", "position"), b"Positional matching pairs", b"Key matching uses"),
+            (("--key", "id"), b"Key matching uses", b"Positional matching pairs"),
+        ):
+            with self.subTest(args=args):
+                invalid = self.cli("compare", sample, sample, *args, "--contract", missing)
+                self.assertEqual(invalid.returncode, 2)
+                self.assertIn(b"Matching mode: undetermined", invalid.stdout)
+                self.assertNotIn(expected, invalid.stdout)
+                self.assertNotIn(unexpected, invalid.stdout)
+                valid = self.cli("compare", sample, sample, *args)
+                self.assertEqual(valid.returncode, 0)
+                self.assertIn(expected, valid.stdout)
+                self.assertNotIn(unexpected, valid.stdout)
+
     def test_ragged_multiline_coordinates_and_redaction(self):
         path = self.write("private.csv", b'id,value\n' + b'a,x\n' * 5000
                           + b'"SECRET_CANARY\nLINE",x,extra\n')
