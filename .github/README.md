@@ -1,36 +1,34 @@
-<h1 align="center">DataPreserve</h1>
-<p align="center"><strong>Know what changed in your CSV.</strong></p>
-<p align="center">A local command-line tool for checking CSV files before and after a spreadsheet workflow.</p>
-
 <p align="center">
-  <a href="https://github.com/lowlevelbtw/DataPreserve/actions/workflows/ci.yml"><img alt="CI status" src="https://img.shields.io/github/actions/workflow/status/lowlevelbtw/DataPreserve/ci.yml?branch=main&style=flat-square"></a>
-  <a href="../LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
-  <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square">
+  <img src="../assets/wordmark.svg" alt="DataPreserve" width="350">
 </p>
 
-## What is DataPreserve?
+<p align="center">Catch silent changes in CSV files before and after spreadsheet editing.</p>
 
-If you import a CSV into a spreadsheet and export it again, a value such as
-`001234` can come back as `1234`. Both files may still be valid CSV, even
-though the identifier has changed.
+<p align="center">
+  <a href="https://github.com/lowlevelbtw/DataPreserve/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/lowlevelbtw/DataPreserve/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="../LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-466995"></a>
+</p>
 
-DataPreserve helps you spot these problems. Scan the original file for common
-conversion risks, then compare it with the exported file to see what actually
-changed. You can match records by an explicit key or by row position, and use a
-contract to define which differences are acceptable.
+<p align="center">
+  <a href="#try-it">Quick start</a> ·
+  <a href="#what-happened-in-a-real-spreadsheet-test">Spreadsheet test</a> ·
+  <a href="../docs/USAGE.md">Documentation</a>
+</p>
 
-| Original | Exported | What the comparison sees |
+## Find what changed
+
+Compare the original CSV with a separate export. DataPreserve reports exact
+changes to cell strings, records, columns and order.
+
+| Before | After | Finding |
 | --- | --- | --- |
-| `001234` | `1234` | Leading zeros were lost. |
-| `1.2300` | `1.23` | The text changed; a decimal-equivalence rule can allow it. |
-| `1E5` | `1.00E+05` | The exponent-shaped text changed. |
+| `001234` | `1234` | Leading zeros lost |
+| `1.2300` | `1.23` | Text changed; decimal equivalence can allow it |
+| `1E5` | `1.00E+05` | Exponent-shaped text changed |
 
-These are illustrative CSV values, not claims about how every spreadsheet
-application behaves.
-
-**Current version:** public source development preview 0.1.0.dev13.
-It is a CSV-only, standard-library Python tool. A registry release and
-independent volunteer usability testing are still pending.
+Scan a file for common risk patterns before import, then compare by explicit
+keys or row position. The examples above are illustrative, not a claim about
+every spreadsheet application.
 
 ## Try it
 
@@ -90,7 +88,7 @@ and [release gates](../docs/M4-release-gates.md) describe how to evaluate change
 
 ## Scope and project history
 
-DataPreserve reads local CSV files. It does not open XLSX files, convert
+The current public source development preview is CSV-only; a registry release and independent volunteer usability testing are pending. See [the project state](../PROJECT_STATE.md) for exact versions. DataPreserve reads local CSV files. It does not open XLSX files, convert
 spreadsheets, repair data, infer provenance, or certify semantic correctness.
 An incomplete check is never a successful result.
 
